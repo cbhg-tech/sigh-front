@@ -124,7 +124,6 @@ export function TechnicalOfficersListPage() {
                     editBtn={() => navigate(`/app/oficial/editar/${tc.id}`)}
                     deleteBtn={async () => {
                       if (
-                        // eslint-disable-next-line no-alert
                         window.confirm(
                           'Deseja realmente apagar esse membro da comissão?',
                         )

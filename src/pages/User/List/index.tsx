@@ -1,10 +1,8 @@
-/* eslint-disable no-console */
-
-import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { TextfieldBare } from '../../../components/Inputs/TextfieldBare';
+import { useNavigate } from 'react-router-dom';
 import { Badge } from '../../../components/Badge';
 import { Button } from '../../../components/Inputs/Button';
+import { TextfieldBare } from '../../../components/Inputs/TextfieldBare';
 import { useGetUsers } from '../../../dataAccess/hooks/user/useGetUsers';
 import { ActionButtons } from './ActionButtons';
 

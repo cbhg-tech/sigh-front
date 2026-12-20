@@ -1,9 +1,9 @@
-import { Navigate, useLocation, Outlet } from 'react-router-dom';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useEffect, useState } from 'react';
-import { auth } from '../../FirebaseConfig';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { LoadingScreen } from '../../../components/LoadingScreen';
 import { useGlobal } from '../../../contexts/global.context';
+import { auth } from '../../FirebaseConfig';
 
 export function PrivateRoute() {
   const location = useLocation();

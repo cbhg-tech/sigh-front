@@ -1,37 +1,35 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-
-import { PrivateRoute } from './PrivateRoute';
-
-import { DashboardPage } from '../../pages/Dashboard';
-import { LoginPage } from '../../pages/OnBoarding/Login';
-import { RegisterPage } from '../../pages/OnBoarding/Register';
-import { ForgotPasswordPage } from '../../pages/OnBoarding/ForgotPassword';
 import { Navigation } from '../../components/Navigation';
+import { ApprovalDetailsPage } from '../../pages/AthleteApproval/Details';
+import { AthleteApprovalListPage } from '../../pages/AthleteApproval/List';
+import { AthleteDetailsPage } from '../../pages/Athletes/Details';
 import { AthletesListPage } from '../../pages/Athletes/List';
-import { UserListPage } from '../../pages/User/List';
-import { UserRegisterPage } from '../../pages/User/Register';
-import { NotFoundPage } from '../../pages/NotFound';
+import { AthletesRegisterPage } from '../../pages/Athletes/Register';
+import { AthletesReportPage } from '../../pages/Athletes/Report';
+import { DashboardPage } from '../../pages/Dashboard';
+import { FederationDetailsPage } from '../../pages/Federation/Details';
 import { FederationListPage } from '../../pages/Federation/List';
 import { FederationRegisterPage } from '../../pages/Federation/Register';
-import { TeamRegisterPage } from '../../pages/Team/Register';
-import { TeamListPage } from '../../pages/Team/List';
-import { AthletesRegisterPage } from '../../pages/Athletes/Register';
-import { AthleteApprovalListPage } from '../../pages/AthleteApproval/List';
-import { ApprovalDetailsPage } from '../../pages/AthleteApproval/Details';
-import { TransferRequestPage } from '../../pages/Transfer/Request';
-import { TransferApprovalWorkflow } from '../../pages/Transfer/ApprovalWorkflow';
-import { AthletesReportPage } from '../../pages/Athletes/Report';
-import { TechnicalCommitteeListPage } from '../../pages/TechnicalCommittee/List';
-import { ListTransfersPage } from '../../pages/Transfer/List';
-import { TechnicalCommitteeRegisterPage } from '../../pages/TechnicalCommittee/Register';
+import { NotFoundPage } from '../../pages/NotFound';
+import { ForgotPasswordPage } from '../../pages/OnBoarding/ForgotPassword';
+import { LoginPage } from '../../pages/OnBoarding/Login';
+import { RegisterPage } from '../../pages/OnBoarding/Register';
+import { PartnerProjectDetailsPage } from '../../pages/PartnerProject/Details';
 import { PartnerProjectListPage } from '../../pages/PartnerProject/List';
 import { PartnerProjectRegisterPage } from '../../pages/PartnerProject/Register';
-import { PartnerProjectDetailsPage } from '../../pages/PartnerProject/Details';
-import { FederationDetailsPage } from '../../pages/Federation/Details';
 import { TeamDetailsPage } from '../../pages/Team/Details';
-import { AthleteDetailsPage } from '../../pages/Athletes/Details';
-import { TechnicalOfficersListPage } from '../../pages/TechnicalOfficers/List';
+import { TeamListPage } from '../../pages/Team/List';
+import { TeamRegisterPage } from '../../pages/Team/Register';
+import { TechnicalCommitteeListPage } from '../../pages/TechnicalCommittee/List';
+import { TechnicalCommitteeRegisterPage } from '../../pages/TechnicalCommittee/Register';
 import { TechnicalOfficerRegisterPage } from '../../pages/TechnicalOfficers/Create';
+import { TechnicalOfficersListPage } from '../../pages/TechnicalOfficers/List';
+import { TransferApprovalWorkflow } from '../../pages/Transfer/ApprovalWorkflow';
+import { ListTransfersPage } from '../../pages/Transfer/List';
+import { TransferRequestPage } from '../../pages/Transfer/Request';
+import { UserListPage } from '../../pages/User/List';
+import { UserRegisterPage } from '../../pages/User/Register';
+import { PrivateRoute } from './PrivateRoute';
 
 export function Router() {
   return (

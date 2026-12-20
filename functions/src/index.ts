@@ -1,14 +1,12 @@
-import { onRequest } from 'firebase-functions/v2/https';
-import { logger } from 'firebase-functions/v2';
-import * as admin from 'firebase-admin';
+import { join } from 'node:path';
+import { cert, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
+import { logger } from 'firebase-functions/v2';
+import { onRequest } from 'firebase-functions/v2/https';
 
-// @ts-ignore
-import serviceAccount from '../sigh-keys.json';
-
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
+initializeApp({
+  credential: cert(join(__dirname, '../sigh-keys.json')),
 });
 
 export const createUser = onRequest({ cors: true }, async (req, res) => {
@@ -32,7 +30,7 @@ export const createUser = onRequest({ cors: true }, async (req, res) => {
   } catch (error) {
     logger.error('Erro ao criar usuário');
     logger.error(error);
-    // @ts-ignore
+    // @ts-expect-error
     res.status(400).json({ status: 'error', message: error.message });
   }
 });

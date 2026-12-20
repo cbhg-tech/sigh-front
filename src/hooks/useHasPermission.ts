@@ -1,6 +1,6 @@
 import { auth } from '../app/FirebaseConfig';
 import { useGlobal } from '../contexts/global.context';
-import { Roles } from '../enums/Roles';
+import type { Roles } from '../enums/Roles';
 
 export const useHasPermission = (arr: Array<Roles>) => {
   const { currentUser } = auth;

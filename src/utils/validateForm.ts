@@ -4,7 +4,7 @@ export async function validateForm(
   data: unknown,
   schema: unknown,
 ): Promise<void> {
-  // @ts-ignore
+  // @ts-expect-error
   const schemaToValidate = Yup.object().shape(schema);
 
   await schemaToValidate.validate(data, {

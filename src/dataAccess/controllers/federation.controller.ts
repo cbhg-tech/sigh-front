@@ -1,21 +1,21 @@
 import {
+  addDoc,
+  arrayRemove,
+  arrayUnion,
   collection,
-  query,
+  deleteDoc,
+  doc,
+  getDoc,
   getDocs,
   limit,
-  addDoc,
+  query,
   updateDoc,
-  doc,
-  deleteDoc,
-  arrayUnion,
-  arrayRemove,
-  getDoc,
 } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
-import { IFederation } from '../../types/Federation';
-import { IPublicData } from '../../types/PublicData';
+import type { IFederation } from '../../types/Federation';
+import type { IPublicData } from '../../types/PublicData';
+import type { ITeam } from '../../types/Team';
 import { UploadFile } from '../../utils/uploadFile';
-import { ITeam } from '../../types/Team';
 import { IPutTeam } from './team.controller';
 
 export interface ICreateFed
@@ -58,13 +58,13 @@ export class FederationController {
 
     const result = [] as Array<IFederation>;
 
-    querySnapshot.forEach(d =>
-      // @ts-ignore
+    querySnapshot.forEach(d => {
+      // @ts-expect-error
       result.push({
         id: d.id,
         ...d.data(),
-      }),
-    );
+      });
+    });
 
     return result;
   }
@@ -88,7 +88,7 @@ export class FederationController {
           ({
             ...t.data(),
             id: t.id,
-          } as ITeam),
+          }) as ITeam,
       );
     }
 

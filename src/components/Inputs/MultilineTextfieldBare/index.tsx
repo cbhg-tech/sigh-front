@@ -1,7 +1,7 @@
-import React, { TextareaHTMLAttributes } from 'react';
-
+import type React from 'react';
+import type { TextareaHTMLAttributes } from 'react';
+import type { IconBaseProps } from 'react-icons';
 import { MdErrorOutline } from 'react-icons/md';
-import { IconBaseProps } from 'react-icons';
 
 interface IProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   name: string;

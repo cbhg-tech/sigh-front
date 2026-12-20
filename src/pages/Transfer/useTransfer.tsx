@@ -1,4 +1,3 @@
-// prettier-disable
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   addDoc,
@@ -19,7 +18,7 @@ import { useGlobal } from '../../contexts/global.context';
 import { Roles } from '../../enums/Roles';
 import { Status } from '../../enums/Status';
 import { joinTransfer } from '../../services/joinTransfers';
-import { ITransfer } from '../../types/Transfer';
+import type { ITransfer } from '../../types/Transfer';
 import { UploadFile } from '../../utils/uploadFile';
 
 interface IProps {
@@ -196,10 +195,8 @@ export const useTransfer = ({
         }
 
         if (!data.id) {
-          // eslint-disable-next-line no-param-reassign
           delete data.id;
-          // @ts-ignore
-          // eslint-disable-next-line no-param-reassign
+          // @ts-expect-error
           delete data.documentsFile;
 
           await addDoc(collection(db, 'transfers'), {

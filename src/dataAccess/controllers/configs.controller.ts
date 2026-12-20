@@ -1,6 +1,6 @@
-import { getDoc, doc } from 'firebase/firestore';
+import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
-import { IConfigs } from '../../types/Configs';
+import type { IConfigs } from '../../types/Configs';
 
 export class ConfigsController {
   public async get(): Promise<IConfigs> {

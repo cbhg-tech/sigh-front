@@ -1,5 +1,5 @@
-import { IFederation } from './Federation';
-import { ITeam } from './Team';
+import type { IFederation } from './Federation';
+import type { ITeam } from './Team';
 
 export interface IPartnerProjectCofederationRelated {
   name: string;

@@ -1,5 +1,6 @@
-import React, { ButtonHTMLAttributes } from 'react';
-import { IconBaseProps } from 'react-icons';
+import type React from 'react';
+import type { ButtonHTMLAttributes } from 'react';
+import type { IconBaseProps } from 'react-icons';
 
 interface IProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon: React.ComponentType<IconBaseProps>;

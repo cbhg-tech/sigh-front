@@ -1,10 +1,8 @@
-import { useParams } from 'react-router-dom';
 import { MdFormatListBulleted, MdInfo, MdLink } from 'react-icons/md';
-
-import { DateService } from '../../../services/DateService';
-import { useGetOneTeam } from '../../../dataAccess/hooks/team/useGetOneTeam';
-
+import { useParams } from 'react-router-dom';
 import ImgNotFound from '../../../assets/image-not-found.png';
+import { useGetOneTeam } from '../../../dataAccess/hooks/team/useGetOneTeam';
+import { DateService } from '../../../services/DateService';
 
 export function TeamDetailsPage() {
   const { id } = useParams();

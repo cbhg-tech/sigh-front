@@ -1,5 +1,8 @@
 import { useMutation } from '@tanstack/react-query';
-import { AuthController, IAuthData } from '../../controllers/auth.controller';
+import {
+  AuthController,
+  type IAuthData,
+} from '../../controllers/auth.controller';
 
 const authController = new AuthController();
 

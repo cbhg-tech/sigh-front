@@ -1,23 +1,22 @@
+import type { FormHandles } from '@unform/core';
+import { Form } from '@unform/web';
 import { useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Form } from '@unform/web';
-import { FormHandles } from '@unform/core';
-import * as Yup from 'yup';
 import { toast } from 'react-toastify';
-
-import { Textfield } from '../../../components/Inputs/Textfield';
-import { Select } from '../../../components/Inputs/Select';
-import { FileInput } from '../../../components/Inputs/FileInput';
-import { validateForm } from '../../../utils/validateForm';
-import { handleFormErrors } from '../../../utils/handleFormErrors';
-import { useCreateTechnicalComittee } from '../../../dataAccess/hooks/technicalComittee/useCreateTechnicalComittee';
-import { useGlobal } from '../../../contexts/global.context';
-import { useHasPermission } from '../../../hooks/useHasPermission';
-import { Roles } from '../../../enums/Roles';
+import * as Yup from 'yup';
 import { Button } from '../../../components/Inputs/Button';
+import { FileInput } from '../../../components/Inputs/FileInput';
+import { MultineTextfield } from '../../../components/Inputs/MultineTextfield';
+import { Select } from '../../../components/Inputs/Select';
+import { Textfield } from '../../../components/Inputs/Textfield';
+import { useGlobal } from '../../../contexts/global.context';
+import { useCreateTechnicalComittee } from '../../../dataAccess/hooks/technicalComittee/useCreateTechnicalComittee';
 import { useGetOneTechnicalComittee } from '../../../dataAccess/hooks/technicalComittee/useGetOneTechnicalComittee';
 import { useUpdateTechnicalComittee } from '../../../dataAccess/hooks/technicalComittee/useUpdateTechnicalComittee';
-import { MultineTextfield } from '../../../components/Inputs/MultineTextfield';
+import { Roles } from '../../../enums/Roles';
+import { useHasPermission } from '../../../hooks/useHasPermission';
+import { handleFormErrors } from '../../../utils/handleFormErrors';
+import { validateForm } from '../../../utils/validateForm';
 
 interface IForm {
   name: string;

@@ -2,9 +2,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
 import { useGlobal } from '../../contexts/global.context';
-import { IAthlete } from '../../types/Athlete';
+import type { IAthlete } from '../../types/Athlete';
 import { UploadFile } from '../../utils/uploadFile';
-import { IAthletesDocuments } from './Register/register.context';
+import type { IAthletesDocuments } from './Register/register.context';
 
 export interface BasicData extends Omit<IAthlete, 'registerNumber'> {
   name?: string;
@@ -36,7 +36,6 @@ export const useAthlete = () => {
       if (!user?.id) return;
 
       if (data.address) {
-        // eslint-disable-next-line no-param-reassign
         data.address.country = 'BR';
       }
 

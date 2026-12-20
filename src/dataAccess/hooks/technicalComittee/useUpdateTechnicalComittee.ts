@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
+  type IUpdateTechnicalComittee,
   TechnicalComitteeController,
-  IUpdateTechnicalComittee,
 } from '../../controllers/technicalComittee.controller';
 
 const technicalComitteeController = new TechnicalComitteeController();

@@ -1,9 +1,9 @@
-import { TransferRole } from '../enums/TransferRole';
-import { IFirebaseDate } from './FirebaseData';
-import { ITeam } from './Team';
-import { IFederation } from './Federation';
-import { IUser } from './User';
-import { Status } from '../enums/Status';
+import type { Status } from '../enums/Status';
+import type { TransferRole } from '../enums/TransferRole';
+import type { IFederation } from './Federation';
+import type { IFirebaseDate } from './FirebaseData';
+import type { ITeam } from './Team';
+import type { IUser } from './User';
 
 export interface ITransferLog {
   status: string;

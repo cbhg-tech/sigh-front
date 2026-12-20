@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   FederationController,
-  IUpdateFed,
+  type IUpdateFed,
 } from '../../controllers/federation.controller';
 
 const federationController = new FederationController();

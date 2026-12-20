@@ -1,5 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { UserController, ICreateUser } from '../../controllers/user.controller';
+import {
+  type ICreateUser,
+  UserController,
+} from '../../controllers/user.controller';
 
 const userController = new UserController();
 

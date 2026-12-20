@@ -11,16 +11,15 @@ import {
   MdShield,
 } from 'react-icons/md';
 import { SiGoogleassistant } from 'react-icons/si';
+import CBHGLogo from '../../../assets/cbhg-logo.png';
+import { useGlobal } from '../../../contexts/global.context';
 import { Roles } from '../../../enums/Roles';
+import { Status } from '../../../enums/Status';
+import { useHasPermission } from '../../../hooks/useHasPermission';
 import { Divider } from '../../Divider';
 import { IconButton } from '../../Inputs/IconButton';
 import { ListItem } from './ListItem';
 import { ListSubtitle } from './ListSubtitle';
-
-import CBHGLogo from '../../../assets/cbhg-logo.png';
-import { useHasPermission } from '../../../hooks/useHasPermission';
-import { useGlobal } from '../../../contexts/global.context';
-import { Status } from '../../../enums/Status';
 
 interface IProps {
   isOpen: boolean;

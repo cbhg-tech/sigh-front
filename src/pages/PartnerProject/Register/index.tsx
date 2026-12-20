@@ -1,23 +1,22 @@
-import { useRef } from 'react';
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
-import { FormHandles } from '@unform/core';
+import { useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-
-import * as Yup from 'yup';
 import { toast } from 'react-toastify';
-import { Textfield } from '../../../components/Inputs/Textfield';
+import * as Yup from 'yup';
 import { Button } from '../../../components/Inputs/Button';
-import { validateForm } from '../../../utils/validateForm';
-import { handleFormErrors } from '../../../utils/handleFormErrors';
-import { useCreateProjectPartner } from '../../../dataAccess/hooks/partnerProject/useCreatePartnerProject';
+import { MultineTextfield } from '../../../components/Inputs/MultineTextfield';
+import { Select } from '../../../components/Inputs/Select';
+import { Textfield } from '../../../components/Inputs/Textfield';
 import { useGlobal } from '../../../contexts/global.context';
+import { useCreateProjectPartner } from '../../../dataAccess/hooks/partnerProject/useCreatePartnerProject';
+import { useGetOnePartnerProject } from '../../../dataAccess/hooks/partnerProject/useGetOnePartnerProject';
+import { useUpdatePartnerProject } from '../../../dataAccess/hooks/partnerProject/useUpdatePartnerProject';
+import { States } from '../../../dataAccess/static/states';
 import { Roles } from '../../../enums/Roles';
 import { DateService } from '../../../services/DateService';
-import { useUpdatePartnerProject } from '../../../dataAccess/hooks/partnerProject/useUpdatePartnerProject';
-import { useGetOnePartnerProject } from '../../../dataAccess/hooks/partnerProject/useGetOnePartnerProject';
-import { Select } from '../../../components/Inputs/Select';
-import { States } from '../../../dataAccess/static/states';
-import { MultineTextfield } from '../../../components/Inputs/MultineTextfield';
+import { handleFormErrors } from '../../../utils/handleFormErrors';
+import { validateForm } from '../../../utils/validateForm';
 
 interface IForm {
   name: string;

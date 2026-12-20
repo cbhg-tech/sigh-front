@@ -1,4 +1,3 @@
-import { useParams } from 'react-router-dom';
 import {
   MdBarChart,
   MdCalendarToday,
@@ -6,7 +5,8 @@ import {
   MdLink,
   MdOutlineMapsHomeWork,
   MdPhone,
-} from 'react-icons/all';
+} from 'react-icons/md';
+import { useParams } from 'react-router-dom';
 import { useGetOnePartnerProject } from '../../../dataAccess/hooks/partnerProject/useGetOnePartnerProject';
 import { DateService } from '../../../services/DateService';
 

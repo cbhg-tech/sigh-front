@@ -1,21 +1,20 @@
-/* eslint-disable no-console */
-import { MdEdit, MdOutlineDeleteOutline } from 'react-icons/md';
-import { AiOutlineEye } from 'react-icons/ai';
 import { useState } from 'react';
+import { AiOutlineEye } from 'react-icons/ai';
+import { MdEdit, MdOutlineDeleteOutline } from 'react-icons/md';
 import { IconButton } from '../../../components/Inputs/IconButton';
 import { SelectBare } from '../../../components/Inputs/SelectBare';
 import { TextfieldBare } from '../../../components/Inputs/TextfieldBare';
 import { useGetAthletes } from '../../../dataAccess/hooks/athlete/useGetAllAthletes';
-import { useRedirectPendingAthlete } from '../../../hooks/useRedirectPendingAthlete';
 import { useGetPublicFederations } from '../../../dataAccess/hooks/public/useGetPublicFederation';
 import { useGetPublicTeams } from '../../../dataAccess/hooks/public/useGetPublicTeams';
-import { useHasPermission } from '../../../hooks/useHasPermission';
 import { Roles } from '../../../enums/Roles';
-import { ActionsButtons } from './ActionsButton';
-import { UserCard } from '../../Dashboard/UserCard';
-import { IUser } from '../../../types/User';
 import { Status } from '../../../enums/Status';
+import { useHasPermission } from '../../../hooks/useHasPermission';
+import { useRedirectPendingAthlete } from '../../../hooks/useRedirectPendingAthlete';
+import type { IUser } from '../../../types/User';
 import { checkIfAthleteIsActiveOrPending } from '../../../utils/checkIfAthleteIsActiveOrPending';
+import { UserCard } from '../../Dashboard/UserCard';
+import { ActionsButtons } from './ActionsButton';
 
 const COLUMN_WIDTH = [
   'w-1/2 lg:w-1/4',

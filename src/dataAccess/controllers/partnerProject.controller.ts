@@ -1,21 +1,21 @@
 import {
-  doc,
   addDoc,
   collection,
-  getDocs,
-  query,
-  limit,
-  getDoc,
   deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  query,
   updateDoc,
 } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
-import { ITeam } from '../../types/Team';
-import {
+import type { IFederation } from '../../types/Federation';
+import type {
   IPartnerProject,
   IPartnerProjectCofederationRelated,
 } from '../../types/ProjectPartner';
-import { IFederation } from '../../types/Federation';
+import type { ITeam } from '../../types/Team';
 import { UploadFile } from '../../utils/uploadFile';
 
 export type ICreatePartnerProject = Omit<

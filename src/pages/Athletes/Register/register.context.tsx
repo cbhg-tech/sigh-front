@@ -1,10 +1,5 @@
-/* eslint-disable react/jsx-no-constructed-context-values */
-import React, {
-  createContext,
-  ReactElement,
-  useContext,
-  useState,
-} from 'react';
+import type React from 'react';
+import { createContext, type ReactElement, useContext, useState } from 'react';
 
 export interface IAthletesDocuments {
   personalDocument: File | null;

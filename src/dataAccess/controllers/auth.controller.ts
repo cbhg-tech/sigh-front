@@ -1,8 +1,8 @@
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import { getDoc, doc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../../app/FirebaseConfig';
 import { Status } from '../../enums/Status';
-import { IUser } from '../../types/User';
+import type { IUser } from '../../types/User';
 
 export interface IAuthData {
   email: string;

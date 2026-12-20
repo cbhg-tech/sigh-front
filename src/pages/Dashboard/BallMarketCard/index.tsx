@@ -1,11 +1,10 @@
-import { BiTransferAlt } from 'react-icons/bi';
-
 import dayjs from 'dayjs';
+import { BiTransferAlt } from 'react-icons/bi';
 import ImgNotFound from '../../../assets/image-not-found.png';
 import { Badge } from '../../../components/Badge';
-import { ITransfer } from '../../../types/Transfer';
 import { Status } from '../../../enums/Status';
 import { DateService } from '../../../services/DateService';
+import type { ITransfer } from '../../../types/Transfer';
 
 interface IProps {
   transfer: ITransfer;

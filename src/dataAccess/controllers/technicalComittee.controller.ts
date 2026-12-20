@@ -1,20 +1,20 @@
 import {
-  doc,
   addDoc,
   collection,
-  updateDoc,
-  getDocs,
-  query,
-  where,
-  limit,
-  getDoc,
   deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  query,
+  updateDoc,
+  where,
 } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
-import { ITechnicialCommittee } from '../../types/TechnicialCommittee';
-import { UploadFile } from '../../utils/uploadFile';
 import { Roles } from '../../enums/Roles';
-import { ITeam } from '../../types/Team';
+import type { ITeam } from '../../types/Team';
+import type { ITechnicialCommittee } from '../../types/TechnicialCommittee';
+import { UploadFile } from '../../utils/uploadFile';
 
 export interface ICreateTechnicalComittee
   extends Omit<
@@ -36,8 +36,7 @@ export class TechnicalComitteeController {
   public async create(data: ICreateTechnicalComittee) {
     const { documentFile, relatedId } = data;
 
-    // @ts-ignore
-    // eslint-disable-next-line no-param-reassign
+    // @ts-expect-error
     delete data.documentFile;
 
     const res = await addDoc(collection(db, 'technicalComittee'), {

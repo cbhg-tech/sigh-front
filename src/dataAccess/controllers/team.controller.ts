@@ -1,22 +1,22 @@
 import {
-  collection,
-  query,
-  getDocs,
   addDoc,
-  updateDoc,
-  doc,
-  deleteDoc,
-  arrayUnion,
-  getDoc,
   arrayRemove,
+  arrayUnion,
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
   increment,
+  query,
+  updateDoc,
 } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
-import { IPublicData } from '../../types/PublicData';
-import { ITeam } from '../../types/Team';
+import type { IFederation } from '../../types/Federation';
+import type { IPublicData } from '../../types/PublicData';
+import type { ITeam } from '../../types/Team';
+import type { IUser } from '../../types/User';
 import { UploadFile } from '../../utils/uploadFile';
-import { IUser } from '../../types/User';
-import { IFederation } from '../../types/Federation';
 
 export interface ICreateTeam
   extends Omit<
@@ -64,13 +64,13 @@ export class TeamController {
 
     const result = [] as Array<ITeam>;
 
-    querySnapshot.forEach(d =>
-      // @ts-ignore
+    querySnapshot.forEach(d => {
+      // @ts-expect-error
       result.push({
         id: d.id,
         ...d.data(),
-      }),
-    );
+      });
+    });
 
     const federationsReads = result.map(r =>
       getDoc(doc(db, 'federations', r.federationId)),
@@ -98,7 +98,7 @@ export class TeamController {
       const users = data.usersList.map(async u => getDoc(doc(db, 'users', u)));
       const results = await Promise.all(users);
 
-      userList = results.map(r => ({ id: r.id, ...r.data() } as IUser));
+      userList = results.map(r => ({ id: r.id, ...r.data() }) as IUser);
     }
 
     const federation = await getDoc(doc(db, 'federations', data.federationId));

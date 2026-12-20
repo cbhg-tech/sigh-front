@@ -1,11 +1,11 @@
 import { BiTransferAlt } from 'react-icons/bi';
-import { FaUsers } from 'react-icons/fa';
 import { BsFillShieldFill } from 'react-icons/bs';
-import { ResumeCard } from './ResumeCard';
-import { BallMarketCard } from './BallMarketCard';
-import { useRedirectPendingAthlete } from '../../hooks/useRedirectPendingAthlete';
-import { useGetDashboardTotalizer } from '../../dataAccess/hooks/dashboard/useGetDashboardTotalizer';
+import { FaUsers } from 'react-icons/fa';
 import { useGetDashboardLatestTransfer } from '../../dataAccess/hooks/dashboard/useGetDashboardLastestTransfers';
+import { useGetDashboardTotalizer } from '../../dataAccess/hooks/dashboard/useGetDashboardTotalizer';
+import { useRedirectPendingAthlete } from '../../hooks/useRedirectPendingAthlete';
+import { BallMarketCard } from './BallMarketCard';
+import { ResumeCard } from './ResumeCard';
 
 export function DashboardPage() {
   useRedirectPendingAthlete();

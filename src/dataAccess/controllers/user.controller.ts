@@ -1,19 +1,18 @@
 import {
   collection,
-  query,
+  doc,
+  getDoc,
   getDocs,
   limit,
-  doc,
+  query,
   updateDoc,
   where,
-  getDoc,
 } from 'firebase/firestore';
-import axios from 'axios';
-import { db, auth } from '../../app/FirebaseConfig';
-import { IUser } from '../../types/User';
-import { Status } from '../../enums/Status';
+import { auth, db } from '../../app/FirebaseConfig';
 import { Roles } from '../../enums/Roles';
+import { Status } from '../../enums/Status';
 import { validateIfDocumentExist } from '../../services/validateIfDocumentExists';
+import type { IUser } from '../../types/User';
 
 export interface ICreateUser
   extends Omit<IUser, 'id' | 'status' | 'createdAt' | 'updatedAt'> {
@@ -32,13 +31,13 @@ export class UserController {
 
     const result = [] as Array<IUser>;
 
-    querySnapshot.forEach(d =>
-      // @ts-ignore
+    querySnapshot.forEach(d => {
+      // @ts-expect-error
       result.push({
         id: d.id,
         ...d.data(),
-      }),
-    );
+      });
+    });
 
     return result;
   }
@@ -104,15 +103,22 @@ export class UserController {
       await validateIfDocumentExist(document);
     }
 
-    await axios.post('https://createuser-dxfl3wgjgq-uc.a.run.app', {
-      ...data,
-      status: Status.ACTIVE,
-      document: document || '',
+    const response = await fetch('https://createuser-dxfl3wgjgq-uc.a.run.app', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...data,
+        status: Status.ACTIVE,
+        document: document || '',
+      }),
     });
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status code ${response.status}`);
+    }
   }
 
   public async put(data: Partial<IUser>) {
-    // eslint-disable-next-line no-param-reassign
     delete data.related;
 
     await updateDoc(doc(db, 'users', data.id!), {

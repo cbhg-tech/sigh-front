@@ -1,5 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { TeamController, ICreateTeam } from '../../controllers/team.controller';
+import {
+  type ICreateTeam,
+  TeamController,
+} from '../../controllers/team.controller';
 
 const teamController = new TeamController();
 

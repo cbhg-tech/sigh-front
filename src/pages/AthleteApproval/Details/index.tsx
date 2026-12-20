@@ -1,19 +1,19 @@
-import { useNavigate, useParams } from 'react-router-dom';
-import { useState } from 'react';
-import { MdOpenInNew } from 'react-icons/md';
-import { toast } from 'react-toastify';
-import { CgSpinner } from 'react-icons/cg';
 import dayjs from 'dayjs';
-import { useGetAppovalDetails } from '../../../dataAccess/hooks/athlete/useGetApprovalDetails';
-import { MultineTextfieldBare } from '../../../components/Inputs/MultilineTextfieldBare';
+import { useState } from 'react';
+import { CgSpinner } from 'react-icons/cg';
+import { MdOpenInNew } from 'react-icons/md';
+import { useNavigate, useParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import { Badge } from '../../../components/Badge';
 import { Button } from '../../../components/Inputs/Button';
-import { useUpdateApprovalStatus } from '../../../dataAccess/hooks/athlete/useUpdateApprovalStatus';
+import { MultineTextfieldBare } from '../../../components/Inputs/MultilineTextfieldBare';
 import { useGlobal } from '../../../contexts/global.context';
+import { useGetAppovalDetails } from '../../../dataAccess/hooks/athlete/useGetApprovalDetails';
+import { useUpdateApprovalStatus } from '../../../dataAccess/hooks/athlete/useUpdateApprovalStatus';
 import { Roles } from '../../../enums/Roles';
 import { Status } from '../../../enums/Status';
 import { DateService } from '../../../services/DateService';
-import { Badge } from '../../../components/Badge';
-import { IUserApproval } from '../../../types/UserApproval';
+import type { IUserApproval } from '../../../types/UserApproval';
 
 export function ApprovalDetailsPage() {
   const navigate = useNavigate();
@@ -93,7 +93,7 @@ export function ApprovalDetailsPage() {
 
       navigate('/app/restrito/atletas/aprovacao');
     } catch (error) {
-      // @ts-ignore
+      // @ts-expect-error
       toast.error(error.message);
     }
   };
@@ -280,7 +280,10 @@ export function ApprovalDetailsPage() {
         <ul>
           {data?.approval.log && data?.approval.log.length > 0 ? (
             data?.approval.log.map(l => (
-              <li className="pb-4 border-b border-b-light-outline mb-4">
+              <li
+                key={JSON.stringify([l.author, l.createdAt])}
+                className="pb-4 border-b border-b-light-outline mb-4"
+              >
                 <div className="flex gap-2 items-center">
                   <span className="text-light-on-surface-variant">
                     <strong>{l.author}</strong>

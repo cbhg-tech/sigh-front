@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import ImgNotFound from '../../../assets/image-not-found.png';
 import { Button } from '../../../components/Inputs/Button';
 import { TextfieldBare } from '../../../components/Inputs/TextfieldBare';
 import { useGetTeams } from '../../../dataAccess/hooks/team/useGetTeams';
@@ -7,8 +8,6 @@ import { Roles } from '../../../enums/Roles';
 import { useHasPermission } from '../../../hooks/useHasPermission';
 import { useRedirectPendingAthlete } from '../../../hooks/useRedirectPendingAthlete';
 import { ActionsButtons } from './ActionsButton';
-
-import ImgNotFound from '../../../assets/image-not-found.png';
 
 const COLUMN_WIDTH = [
   'w-1/2 lg:w-1/4',

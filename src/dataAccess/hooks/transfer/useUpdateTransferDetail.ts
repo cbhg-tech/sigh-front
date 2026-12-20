@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { ITransfer } from '../../../types/Transfer';
+import type { ITransfer } from '../../../types/Transfer';
 import { TransferController } from '../../controllers/transfer.controller';
 
 const transferController = new TransferController();

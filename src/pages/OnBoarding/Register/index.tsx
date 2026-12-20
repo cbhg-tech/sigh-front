@@ -1,20 +1,19 @@
-import { FormHandles } from '@unform/core';
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
 import dayjs from 'dayjs';
-import { useNavigate } from 'react-router-dom';
 import { useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
-
-import { OnBoardingContainer } from '..';
 import { Button } from '../../../components/Inputs/Button';
 import { Select } from '../../../components/Inputs/Select';
 import { Textfield } from '../../../components/Inputs/Textfield';
 import { useCreateAthlete } from '../../../dataAccess/hooks/athlete/useCreateAthlete';
-import { handleFormErrors } from '../../../utils/handleFormErrors';
-import { validateForm } from '../../../utils/validateForm';
 import { useGetPublicTeams } from '../../../dataAccess/hooks/public/useGetPublicTeams';
 import { maskCPF, validateCPF } from '../../../utils/cpfInputMask';
+import { handleFormErrors } from '../../../utils/handleFormErrors';
+import { validateForm } from '../../../utils/validateForm';
+import { OnBoardingContainer } from '..';
 
 interface IForm {
   name: string;
@@ -71,7 +70,7 @@ export function RegisterPage() {
         return formRef.current?.setErrors(errors);
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       toast.error(err.message || 'Ops! Houve um erro ao criar o usuário!');
     }
   }

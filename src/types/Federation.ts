@@ -1,5 +1,5 @@
-import { ITeam } from './Team';
-import { IFirebaseDate } from './FirebaseData';
+import type { IFirebaseDate } from './FirebaseData';
+import type { ITeam } from './Team';
 
 export interface IFederation {
   id: string;

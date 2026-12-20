@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { IUser } from '../../../types/User';
+import type { IUser } from '../../../types/User';
 import { AthleteController } from '../../controllers/athlete.controller';
 
 const athleteController = new AthleteController();

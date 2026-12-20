@@ -1,5 +1,5 @@
-import { ButtonHTMLAttributes, ComponentType } from 'react';
-import { IconBaseProps } from 'react-icons';
+import type { ButtonHTMLAttributes, ComponentType } from 'react';
+import type { IconBaseProps } from 'react-icons';
 import { CgSpinner } from 'react-icons/cg';
 
 interface IButton extends ButtonHTMLAttributes<HTMLButtonElement> {

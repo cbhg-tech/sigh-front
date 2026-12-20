@@ -1,16 +1,15 @@
 import { MdInfo, MdOpenInNew } from 'react-icons/md';
 import { useParams } from 'react-router-dom';
-
-import { DateService } from '../../../services/DateService';
-import { Status } from '../../../enums/Status';
-import { Badge } from '../../../components/Badge';
-import { defineAthleteCategory } from '../../../services/defineAthleteCategory';
-import { useGetOneAthlete } from '../../../dataAccess/hooks/athlete/useGetOneAthlete';
 import { Alert } from '../../../components/Alert';
-import { useHasPermission } from '../../../hooks/useHasPermission';
-import { Roles } from '../../../enums/Roles';
+import { Badge } from '../../../components/Badge';
 import { useGlobal } from '../../../contexts/global.context';
+import { useGetOneAthlete } from '../../../dataAccess/hooks/athlete/useGetOneAthlete';
+import { Roles } from '../../../enums/Roles';
+import { Status } from '../../../enums/Status';
 import { useApprovalAlert } from '../../../hooks/useApprovalAlert';
+import { useHasPermission } from '../../../hooks/useHasPermission';
+import { DateService } from '../../../services/DateService';
+import { defineAthleteCategory } from '../../../services/defineAthleteCategory';
 import { checkIfAthleteIsActiveOrPending } from '../../../utils/checkIfAthleteIsActiveOrPending';
 
 const USER_NOT_FOUND_IMG =

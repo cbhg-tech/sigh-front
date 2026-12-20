@@ -1,4 +1,4 @@
-import { IUser } from '../../../types/User';
+import type { IUser } from '../../../types/User';
 
 interface IProps {
   user: IUser;

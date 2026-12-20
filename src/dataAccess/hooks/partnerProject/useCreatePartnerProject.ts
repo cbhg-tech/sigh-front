@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
+  type ICreatePartnerProject,
   PartnerProjectController,
-  ICreatePartnerProject,
 } from '../../controllers/partnerProject.controller';
 
 const partnerProjectController = new PartnerProjectController();

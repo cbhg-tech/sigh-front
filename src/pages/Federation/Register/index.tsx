@@ -1,21 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
-import { FormHandles } from '@unform/core';
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
+import { useEffect, useRef, useState } from 'react';
+import { MdError } from 'react-icons/md';
 import { useNavigate, useParams } from 'react-router-dom';
-import * as Yup from 'yup';
 
 import { toast } from 'react-toastify';
-import { MdError } from 'react-icons/md';
+import * as Yup from 'yup';
 import { Button } from '../../../components/Inputs/Button';
+import { FileInput } from '../../../components/Inputs/FileInput';
 import { Select } from '../../../components/Inputs/Select';
 import { Textfield } from '../../../components/Inputs/Textfield';
-import { States } from '../../../dataAccess/static/states';
-import { validateForm } from '../../../utils/validateForm';
 import { useCreateFederation } from '../../../dataAccess/hooks/federation/useCreateFederation';
-import { handleFormErrors } from '../../../utils/handleFormErrors';
-import { FileInput } from '../../../components/Inputs/FileInput';
-import { useUpdateFederation } from '../../../dataAccess/hooks/federation/useUpdateFederation';
 import { useGetOneFederation } from '../../../dataAccess/hooks/federation/useGetOneFederation';
+import { useUpdateFederation } from '../../../dataAccess/hooks/federation/useUpdateFederation';
+import { States } from '../../../dataAccess/static/states';
+import { handleFormErrors } from '../../../utils/handleFormErrors';
+import { validateForm } from '../../../utils/validateForm';
 
 interface IForm {
   name: string;
@@ -144,7 +144,9 @@ export function FederationRegisterPage() {
         <div className="col-span-1 md:col-span-2">
           <Select name="uf" label="Estado">
             {States.map(state => (
-              <option value={state}>{state}</option>
+              <option key={state} value={state}>
+                {state}
+              </option>
             ))}
           </Select>
         </div>

@@ -11,8 +11,8 @@ import { useState } from 'react';
 import { db } from '../../app/FirebaseConfig';
 import { useGlobal } from '../../contexts/global.context';
 import { Status } from '../../enums/Status';
-import { ITeam } from '../../types/Team';
-import { IUserApproval } from '../../types/UserApproval';
+import type { ITeam } from '../../types/Team';
+import type { IUserApproval } from '../../types/UserApproval';
 
 export const useAthleteApprovalList = () => {
   const { user } = useGlobal();
@@ -36,7 +36,7 @@ export const useAthleteApprovalList = () => {
     const userApproval = [] as Array<IUserApproval>;
 
     usersTransfers.forEach(doc => {
-      // @ts-ignore
+      // @ts-expect-error
       userApproval.push({
         id: doc.id,
         ...doc.data(),

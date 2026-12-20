@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { FormHandles } from '@unform/core';
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -9,16 +8,16 @@ import * as Yup from 'yup';
 import { Button } from '../../../components/Inputs/Button';
 import { Select } from '../../../components/Inputs/Select';
 import { Textfield } from '../../../components/Inputs/Textfield';
+import type { ICreateUser } from '../../../dataAccess/controllers/user.controller';
 import { useGetPublicFederations } from '../../../dataAccess/hooks/public/useGetPublicFederation';
 import { useGetPublicTeams } from '../../../dataAccess/hooks/public/useGetPublicTeams';
 import { useCreateUser } from '../../../dataAccess/hooks/user/useCreateUser';
-import { Roles } from '../../../enums/Roles';
-import { handleFormErrors } from '../../../utils/handleFormErrors';
-import { validateForm } from '../../../utils/validateForm';
-import { IUser } from '../../../types/User';
-import { ICreateUser } from '../../../dataAccess/controllers/user.controller';
 import { useGetUserById } from '../../../dataAccess/hooks/user/useGetUserById';
 import { usePutUser } from '../../../dataAccess/hooks/user/usePutUser';
+import { Roles } from '../../../enums/Roles';
+import { IUser } from '../../../types/User';
+import { handleFormErrors } from '../../../utils/handleFormErrors';
+import { validateForm } from '../../../utils/validateForm';
 
 interface IForm {
   name: string;
@@ -83,7 +82,7 @@ export function UserRegisterPage({ isDisplayOnly = false }: IProps) {
       };
 
       if (!id && !isDisplayOnly) {
-        // @ts-ignore
+        // @ts-expect-error
         yupDataValdiation.password = Yup.string().required('Senha obrigatória');
       }
 
@@ -110,7 +109,7 @@ export function UserRegisterPage({ isDisplayOnly = false }: IProps) {
 
         toast.success('Usuário criado com sucesso!');
       } else {
-        // @ts-ignore
+        // @ts-expect-error
         delete userData.password;
 
         await putUserAsync({ id, ...userData });

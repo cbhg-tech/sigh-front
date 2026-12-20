@@ -1,8 +1,8 @@
-import React, { TextareaHTMLAttributes, useEffect, useRef } from 'react';
 import { useField } from '@unform/core';
-
+import type React from 'react';
+import { type TextareaHTMLAttributes, useEffect, useRef } from 'react';
+import type { IconBaseProps } from 'react-icons';
 import { MdErrorOutline } from 'react-icons/md';
-import { IconBaseProps } from 'react-icons';
 
 interface IProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   name: string;

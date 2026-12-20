@@ -1,11 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { ListActionButtons } from '../../../../components/ListActionButtons';
-import { useDeleteFederation } from '../../../../dataAccess/hooks/federation/useDeleteFederation';
-import { useHasPermission } from '../../../../hooks/useHasPermission';
-import { Roles } from '../../../../enums/Roles';
-import { useGetOneFederation } from '../../../../dataAccess/hooks/federation/useGetOneFederation';
 import { useGlobal } from '../../../../contexts/global.context';
+import { useDeleteFederation } from '../../../../dataAccess/hooks/federation/useDeleteFederation';
+import { useGetOneFederation } from '../../../../dataAccess/hooks/federation/useGetOneFederation';
+import { Roles } from '../../../../enums/Roles';
+import { useHasPermission } from '../../../../hooks/useHasPermission';
 
 interface IProps {
   id: string;

@@ -1,9 +1,9 @@
 import { doc, getDoc } from 'firebase/firestore';
-import { ITransfer } from '../types/Transfer';
 import { db } from '../app/FirebaseConfig';
-import { IUser } from '../types/User';
-import { IFederation } from '../types/Federation';
-import { ITeam } from '../types/Team';
+import type { IFederation } from '../types/Federation';
+import type { ITeam } from '../types/Team';
+import type { ITransfer } from '../types/Transfer';
+import type { IUser } from '../types/User';
 
 export async function joinTransfer(transfer: ITransfer) {
   const {

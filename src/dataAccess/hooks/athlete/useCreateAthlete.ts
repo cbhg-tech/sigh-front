@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import {
   AthleteController,
-  ICreateAthlete,
+  type ICreateAthlete,
 } from '../../controllers/athlete.controller';
 
 const athleteController = new AthleteController();

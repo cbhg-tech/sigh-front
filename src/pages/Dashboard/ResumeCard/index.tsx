@@ -1,5 +1,5 @@
-import React from 'react';
-import { IconBaseProps } from 'react-icons';
+import type React from 'react';
+import type { IconBaseProps } from 'react-icons';
 
 interface IProps {
   icon: React.ComponentType<IconBaseProps>;

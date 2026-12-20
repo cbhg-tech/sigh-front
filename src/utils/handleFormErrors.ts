@@ -1,5 +1,5 @@
-import { ValidationError } from 'yup';
-import { IError } from '../types/Error';
+import type { ValidationError } from 'yup';
+import type { IError } from '../types/Error';
 
 export function handleFormErrors(err: ValidationError): IError {
   const error: IError = {};

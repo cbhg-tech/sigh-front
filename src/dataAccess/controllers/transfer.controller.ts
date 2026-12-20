@@ -1,19 +1,18 @@
-/* eslint-disable no-param-reassign */
 import {
   addDoc,
   collection,
   doc,
   getDoc,
   getDocs,
+  increment,
   query,
   updateDoc,
   where,
-  increment,
 } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
 import { Status } from '../../enums/Status';
-import { ITransfer } from '../../types/Transfer';
 import { joinTransfer } from '../../services/joinTransfers';
+import type { ITransfer } from '../../types/Transfer';
 import { UploadFile } from '../../utils/uploadFile';
 
 export interface ICreateTransfer

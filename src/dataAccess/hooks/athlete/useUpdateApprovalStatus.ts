@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { IUserApproval } from '../../../types/UserApproval';
+import type { IUserApproval } from '../../../types/UserApproval';
 import { AthleteController } from '../../controllers/athlete.controller';
 
 const athleteController = new AthleteController();

@@ -6,7 +6,7 @@ import * as Yup from 'yup';
 import { db } from '../../app/FirebaseConfig';
 import { Roles } from '../../enums/Roles';
 import { useHasPermission } from '../../hooks/useHasPermission';
-import { ITechnicalOfficer } from '../../types/TechnicalOfficer';
+import type { ITechnicalOfficer } from '../../types/TechnicalOfficer';
 import { handleFormErrors } from '../../utils/handleFormErrors';
 import { UploadFile } from '../../utils/uploadFile';
 import { validateForm } from '../../utils/validateForm';

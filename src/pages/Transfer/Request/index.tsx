@@ -1,24 +1,23 @@
-import { FormHandles } from '@unform/core';
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
+import dayjs from 'dayjs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
-
-import dayjs from 'dayjs';
 import { Button } from '../../../components/Inputs/Button';
+import { FileInput } from '../../../components/Inputs/FileInput';
 import { MultineTextfield } from '../../../components/Inputs/MultineTextfield';
 import { Select } from '../../../components/Inputs/Select';
 import { Textfield } from '../../../components/Inputs/Textfield';
 import { useGlobal } from '../../../contexts/global.context';
 import { useGetCurrentConfigs } from '../../../dataAccess/hooks/configs/useGetConfigs';
 import { useGetPublicTeams } from '../../../dataAccess/hooks/public/useGetPublicTeams';
+import { Status } from '../../../enums/Status';
 import { useRedirectPendingAthlete } from '../../../hooks/useRedirectPendingAthlete';
 import { DateService } from '../../../services/DateService';
 import { handleFormErrors } from '../../../utils/handleFormErrors';
 import { validateForm } from '../../../utils/validateForm';
-import { Status } from '../../../enums/Status';
-import { FileInput } from '../../../components/Inputs/FileInput';
 import { useTransfer } from '../useTransfer';
 
 interface IForm {
@@ -113,7 +112,7 @@ export function TransferRequestPage() {
           return formRef.current?.setErrors(errors);
         }
 
-        // @ts-ignore
+        // @ts-expect-error
         toast.error(err.message || 'Ops! Houve um erro ao criar a federação!');
       }
     },
@@ -140,13 +139,10 @@ export function TransferRequestPage() {
     const { nextTransferPeriod, transferPeriodBegin, transferPeriodEnd } = data;
 
     const isTransferPeriod = DateService().isBetween(
-      // @ts-ignore
       transferPeriodBegin.seconds,
-      // @ts-ignore
       transferPeriodEnd.seconds,
     );
 
-    // @ts-ignore
     const transferPeriodEnds = DateService().format(transferPeriodEnd.seconds);
 
     const dataInputValue = userTransfer

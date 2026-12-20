@@ -1,5 +1,5 @@
 import { Status } from '../enums/Status';
-import { IUser } from '../types/User';
+import type { IUser } from '../types/User';
 
 export function checkIfAthleteIsActiveOrPending(user?: IUser) {
   if (!user) return 'Pending';

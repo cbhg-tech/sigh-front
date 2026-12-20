@@ -1,7 +1,7 @@
-import { IFirebaseDate } from './FirebaseData';
-import { Roles } from '../enums/Roles';
-import { ITeam } from './Team';
-import { Status } from '../enums/Status';
+import type { Roles } from '../enums/Roles';
+import type { Status } from '../enums/Status';
+import type { IFirebaseDate } from './FirebaseData';
+import type { ITeam } from './Team';
 
 interface IUserApprovalLog {
   note: string;

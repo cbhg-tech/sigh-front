@@ -1,17 +1,16 @@
-import { useRef } from 'react';
-import { FormHandles } from '@unform/core';
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
+import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import * as Yup from 'yup';
-
 import { toast } from 'react-toastify';
-import { OnBoardingContainer } from '..';
+import * as Yup from 'yup';
 import { Button } from '../../../components/Inputs/Button';
 import { Textfield } from '../../../components/Inputs/Textfield';
-import { useAuthenticate } from '../../../dataAccess/hooks/auth/useAuthenticate';
-import { validateForm } from '../../../utils/validateForm';
-import { handleFormErrors } from '../../../utils/handleFormErrors';
 import { useGlobal } from '../../../contexts/global.context';
+import { useAuthenticate } from '../../../dataAccess/hooks/auth/useAuthenticate';
+import { handleFormErrors } from '../../../utils/handleFormErrors';
+import { validateForm } from '../../../utils/validateForm';
+import { OnBoardingContainer } from '..';
 
 interface IForm {
   email: string;
@@ -52,7 +51,7 @@ export function LoginPage() {
         return formRef.current?.setErrors(errors);
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       if (err.message === 'Usuário inativo') {
         return toast.error('Usuário inativo');
       }

@@ -1,18 +1,17 @@
-import { useRef } from 'react';
-import { FormHandles } from '@unform/core';
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
-import * as Yup from 'yup';
-
+import { useRef } from 'react';
 import { toast } from 'react-toastify';
+import * as Yup from 'yup';
 import { Button } from '../../../../components/Inputs/Button';
 import { Textfield } from '../../../../components/Inputs/Textfield';
 import { useGlobal } from '../../../../contexts/global.context';
-import { IUpdateAthlete } from '../../../../dataAccess/controllers/athlete.controller';
-import { validateForm } from '../../../../utils/validateForm';
-import { handleFormErrors } from '../../../../utils/handleFormErrors';
+import type { IUpdateAthlete } from '../../../../dataAccess/controllers/athlete.controller';
 import { Status } from '../../../../enums/Status';
-import { useAthletesRegister } from '../register.context';
+import { handleFormErrors } from '../../../../utils/handleFormErrors';
+import { validateForm } from '../../../../utils/validateForm';
 import { useAthlete } from '../../useAthlete';
+import { useAthletesRegister } from '../register.context';
 
 export function HospitalData() {
   const formRef = useRef<FormHandles>(null);
@@ -56,7 +55,7 @@ export function HospitalData() {
         return formRef.current?.setErrors(errors);
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       if (err.message === 'Usuário inativo') {
         return toast.error('Usuário inativo');
       }

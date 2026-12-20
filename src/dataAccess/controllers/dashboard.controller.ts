@@ -9,9 +9,9 @@ import {
 import { db } from '../../app/FirebaseConfig';
 import { Roles } from '../../enums/Roles';
 import { Status } from '../../enums/Status';
-import { ITransfer } from '../../types/Transfer';
-import { IUser } from '../../types/User';
 import { joinTransfer } from '../../services/joinTransfers';
+import type { ITransfer } from '../../types/Transfer';
+import type { IUser } from '../../types/User';
 
 export class DashboardController {
   public async getTotalizer() {

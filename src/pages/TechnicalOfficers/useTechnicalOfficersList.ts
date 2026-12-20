@@ -12,8 +12,8 @@ import { db } from '../../app/FirebaseConfig';
 import { useGetPublicTeams } from '../../dataAccess/hooks/public/useGetPublicTeams';
 import { Roles } from '../../enums/Roles';
 import { useHasPermission } from '../../hooks/useHasPermission';
-import { ITeam } from '../../types/Team';
-import { ITechnicalOfficer } from '../../types/TechnicalOfficer';
+import type { ITeam } from '../../types/Team';
+import type { ITechnicalOfficer } from '../../types/TechnicalOfficer';
 
 export const useTechnicalOfficersList = () => {
   const isAdmin = useHasPermission([Roles.ADMIN]);

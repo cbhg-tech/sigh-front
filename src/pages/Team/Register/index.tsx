@@ -1,4 +1,4 @@
-import { FormHandles } from '@unform/core';
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
 import { useEffect, useRef, useState } from 'react';
 import { MdError } from 'react-icons/md';
@@ -13,10 +13,10 @@ import { Select } from '../../../components/Inputs/Select';
 import { Textfield } from '../../../components/Inputs/Textfield';
 import { useGetFederations } from '../../../dataAccess/hooks/federation/useGetFederations';
 import { useCreateTeam } from '../../../dataAccess/hooks/team/useCreateTeam';
-import { handleFormErrors } from '../../../utils/handleFormErrors';
-import { validateForm } from '../../../utils/validateForm';
 import { useGetOneTeam } from '../../../dataAccess/hooks/team/useGetOneTeam';
 import { useUpdateTeam } from '../../../dataAccess/hooks/team/useUpdateTeam';
+import { handleFormErrors } from '../../../utils/handleFormErrors';
+import { validateForm } from '../../../utils/validateForm';
 
 interface IForm {
   name: string;

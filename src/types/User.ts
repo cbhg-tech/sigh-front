@@ -1,7 +1,7 @@
-import { IAthlete } from './Athlete';
-import { IFirebaseDate } from './FirebaseData';
-import { ITeam } from './Team';
-import { IFederation } from './Federation';
+import type { IAthlete } from './Athlete';
+import type { IFederation } from './Federation';
+import type { IFirebaseDate } from './FirebaseData';
+import type { ITeam } from './Team';
 
 export interface IUser {
   id: string;

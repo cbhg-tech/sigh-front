@@ -1,11 +1,11 @@
 import dayjs from 'dayjs';
 import { useNavigate } from 'react-router-dom';
-import { TextfieldBare } from '../../../components/Inputs/TextfieldBare';
-import { ITransfer } from '../../../types/Transfer';
-import { Status } from '../../../enums/Status';
 import { Badge } from '../../../components/Badge';
-import { useTransfer } from '../useTransfer';
+import { TextfieldBare } from '../../../components/Inputs/TextfieldBare';
 import { ListActionButtons } from '../../../components/ListActionButtons';
+import { Status } from '../../../enums/Status';
+import type { ITransfer } from '../../../types/Transfer';
+import { useTransfer } from '../useTransfer';
 
 const COLUMN_WIDTH = [
   'w-1/3 lg:w-1/5',

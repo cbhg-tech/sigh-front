@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import {
+  type ICreateTransfer,
   TransferController,
-  ICreateTransfer,
 } from '../../controllers/transfer.controller';
 
 const transferController = new TransferController();

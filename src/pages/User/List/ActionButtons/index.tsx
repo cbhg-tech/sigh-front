@@ -17,7 +17,6 @@ export function ActionButtons({ id }: IProps) {
       viewBtn={() => navigate(`/app/usuarios/detalhes/${id}`)}
       editBtn={() => navigate(`/app/usuarios/editar/${id}`)}
       deleteBtn={async () => {
-        // eslint-disable-next-line no-alert
         if (window.confirm('Deseja realmente desativar este usuário?')) {
           await mutateAsync(id);
 

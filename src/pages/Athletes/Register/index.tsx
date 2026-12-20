@@ -1,10 +1,11 @@
 import { MdOutlineCloudUpload } from 'react-icons/md';
 import { toast } from 'react-toastify';
-import { Badge } from '../../../components/Badge';
 import { Alert } from '../../../components/Alert';
+import { Badge } from '../../../components/Badge';
 import { useGlobal } from '../../../contexts/global.context';
 import { usePutUser } from '../../../dataAccess/hooks/user/usePutUser';
 import { Status } from '../../../enums/Status';
+import { useApprovalAlert } from '../../../hooks/useApprovalAlert';
 import { checkIfAthleteIsActiveOrPending } from '../../../utils/checkIfAthleteIsActiveOrPending';
 import { UploadFile } from '../../../utils/uploadFile';
 import { BasicData } from './BasicData';
@@ -15,7 +16,6 @@ import {
   AthletesRegisterProvider,
   useAthletesRegister,
 } from './register.context';
-import { useApprovalAlert } from '../../../hooks/useApprovalAlert';
 
 const BTN_STYLE =
   'p-4 rounded-2xl font-medium w-auto whitespace-nowrap snap-start snap-always';

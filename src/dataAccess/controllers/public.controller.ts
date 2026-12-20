@@ -1,7 +1,7 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
-import { IPublicData } from '../../types/PublicData';
-import { ITotalizer } from '../../types/Totalizer';
+import type { IPublicData } from '../../types/PublicData';
+import type { ITotalizer } from '../../types/Totalizer';
 
 export class PublicController {
   public async getTotalizer() {

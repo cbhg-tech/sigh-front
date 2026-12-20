@@ -1,8 +1,7 @@
-import { useParams } from 'react-router-dom';
 import { MdFormatListBulleted, MdInfo, MdLink } from 'react-icons/md';
-
-import { useGetOneFederation } from '../../../dataAccess/hooks/federation/useGetOneFederation';
+import { useParams } from 'react-router-dom';
 import ImgNotFound from '../../../assets/image-not-found.png';
+import { useGetOneFederation } from '../../../dataAccess/hooks/federation/useGetOneFederation';
 import { DateService } from '../../../services/DateService';
 
 export function FederationDetailsPage() {

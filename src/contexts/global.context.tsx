@@ -1,12 +1,7 @@
-/* eslint-disable react/jsx-no-constructed-context-values */
-import React, {
-  createContext,
-  ReactElement,
-  useContext,
-  useState,
-} from 'react';
+import type React from 'react';
+import { createContext, type ReactElement, useContext, useState } from 'react';
 import { useGetCurrentUser } from '../dataAccess/hooks/user/useGetCurrentUser';
-import { IUser } from '../types/User';
+import type { IUser } from '../types/User';
 
 interface GlobalContextData {
   isLoggedIn: boolean;

@@ -1,16 +1,16 @@
 import dayjs from 'dayjs';
 import { useState } from 'react';
+import { MdOpenInNew } from 'react-icons/md';
 import { useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { MdOpenInNew } from 'react-icons/md';
 import { Badge } from '../../../components/Badge';
 import { Divider } from '../../../components/Divider';
 import { Button } from '../../../components/Inputs/Button';
 import { MultineTextfieldBare } from '../../../components/Inputs/MultilineTextfieldBare';
 import { useGlobal } from '../../../contexts/global.context';
 import { useUpdateTransferDetails } from '../../../dataAccess/hooks/transfer/useUpdateTransferDetail';
-import { TransferRole } from '../../../enums/TransferRole';
 import { Status } from '../../../enums/Status';
+import { TransferRole } from '../../../enums/TransferRole';
 import { useTransfer } from '../useTransfer';
 
 interface IProps {
@@ -52,8 +52,8 @@ export function TransferApprovalWorkflow({ isDisplayOnly }: IProps) {
         oneTransfer.destinationFederationStatus !== Status.ACTIVE;
 
       if (
-        // prettier-ignore
-        oneTransfer.destinationFederationId === oneTransfer.currentFederationId &&
+        oneTransfer.destinationFederationId ===
+          oneTransfer.currentFederationId &&
         isAprovedByTeams &&
         isNotAprovedByFederations
       ) {
@@ -131,7 +131,7 @@ export function TransferApprovalWorkflow({ isDisplayOnly }: IProps) {
 
       toast.success('Transferência aprovada com sucesso');
     } catch (err) {
-      // @ts-ignore
+      // @ts-expect-error
       toast.error(err.message);
     }
   }
@@ -221,7 +221,7 @@ export function TransferApprovalWorkflow({ isDisplayOnly }: IProps) {
         {oneTransfer &&
           oneTransfer.log.length > 0 &&
           oneTransfer.log.map(log => (
-            <div>
+            <div key={JSON.stringify([log.role, log.createdAt])}>
               <h3 className="text-light-on-surface my-2">
                 <strong>{log.role}</strong>
 

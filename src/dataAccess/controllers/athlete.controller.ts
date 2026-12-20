@@ -1,5 +1,3 @@
-/* eslint-disable no-param-reassign */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import {
   arrayUnion,
@@ -17,13 +15,13 @@ import {
 import { auth, db } from '../../app/FirebaseConfig';
 import { Roles } from '../../enums/Roles';
 import { Status } from '../../enums/Status';
-import { IAthletesDocuments } from '../../pages/Athletes/Register/register.context';
+import type { IAthletesDocuments } from '../../pages/Athletes/Register/register.context';
 import { validateIfDocumentExist } from '../../services/validateIfDocumentExists';
-import { IAthlete } from '../../types/Athlete';
-import { IUser } from '../../types/User';
-import { IUserApproval } from '../../types/UserApproval';
+import type { IAthlete } from '../../types/Athlete';
+import type { ITeam } from '../../types/Team';
+import type { IUser } from '../../types/User';
+import type { IUserApproval } from '../../types/UserApproval';
 import { UploadFile } from '../../utils/uploadFile';
-import { ITeam } from '../../types/Team';
 
 export interface ICreateAthlete
   extends Omit<
@@ -129,7 +127,7 @@ export class AthleteController {
     const athletes = [] as Array<IUser>;
 
     users.forEach(doc => {
-      // @ts-ignore
+      // @ts-expect-error
       athletes.push({
         id: doc.id,
         ...doc.data(),
@@ -147,7 +145,7 @@ export class AthleteController {
     const athletes = [] as Array<IUser>;
 
     users.forEach(doc => {
-      // @ts-ignore
+      // @ts-expect-error
       athletes.push({
         id: doc.id,
         ...doc.data(),
@@ -258,7 +256,7 @@ export class AthleteController {
     const userApproval = [] as Array<IUserApproval>;
 
     usersTransfers.forEach(doc => {
-      // @ts-ignore
+      // @ts-expect-error
       userApproval.push({
         id: doc.id,
         ...doc.data(),

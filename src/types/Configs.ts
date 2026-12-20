@@ -1,4 +1,4 @@
-import { IFirebaseDate } from './FirebaseData';
+import type { IFirebaseDate } from './FirebaseData';
 
 export interface IConfigs {
   transferPeriodBegin: IFirebaseDate;

@@ -1,4 +1,3 @@
-/* eslint-disable no-plusplus */
 export function maskCPF(cpf: string) {
   return cpf
     .replace(/\D/g, '')
@@ -11,7 +10,6 @@ export function maskCPF(cpf: string) {
 export function validateCPF(cpf?: string) {
   if (!cpf) return false;
 
-  // eslint-disable-next-line no-param-reassign
   cpf = cpf.replace(/[^\d]+/g, '');
 
   if (cpf === '') return false;

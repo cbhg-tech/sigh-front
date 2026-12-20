@@ -1,14 +1,16 @@
+import type { FormHandles } from '@unform/core';
+import { Form } from '@unform/web';
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Form } from '@unform/web';
-import { FormHandles } from '@unform/core';
-
-import { Textfield } from '../../../components/Inputs/Textfield';
-import { Select } from '../../../components/Inputs/Select';
-import { FileInput } from '../../../components/Inputs/FileInput';
 import { Button } from '../../../components/Inputs/Button';
+import { FileInput } from '../../../components/Inputs/FileInput';
 import { MultineTextfield } from '../../../components/Inputs/MultineTextfield';
-import { IForm, useCreateTechnicalOfficer } from '../useCreateTechnicalOfficer';
+import { Select } from '../../../components/Inputs/Select';
+import { Textfield } from '../../../components/Inputs/Textfield';
+import {
+  type IForm,
+  useCreateTechnicalOfficer,
+} from '../useCreateTechnicalOfficer';
 
 interface IProps {
   isDisplayMode?: boolean;
@@ -26,7 +28,7 @@ export function TechnicalOfficerRegisterPage({ isDisplayMode }: IProps) {
     try {
       mutateAsync({ ...data, document });
     } catch (err) {
-      // @ts-ignore
+      // @ts-expect-error
       formRef.current?.setErrors(err);
     }
   }

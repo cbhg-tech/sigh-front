@@ -1,7 +1,7 @@
-import { FormHandles } from '@unform/core';
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
-import { useRef } from 'react';
 import dayjs from 'dayjs';
+import { useRef } from 'react';
 import { MdOutlineAccountCircle, MdOutlineRoom } from 'react-icons/md';
 import { toast } from 'react-toastify';
 
@@ -10,14 +10,14 @@ import { Button } from '../../../../components/Inputs/Button';
 import { Select } from '../../../../components/Inputs/Select';
 import { Textfield } from '../../../../components/Inputs/Textfield';
 import { useGlobal } from '../../../../contexts/global.context';
-import { IUpdateAthlete } from '../../../../dataAccess/controllers/athlete.controller';
+import type { IUpdateAthlete } from '../../../../dataAccess/controllers/athlete.controller';
 import { States } from '../../../../dataAccess/static/states';
 import { Status } from '../../../../enums/Status';
 import { DateService } from '../../../../services/DateService';
 import { handleFormErrors } from '../../../../utils/handleFormErrors';
 import { validateForm } from '../../../../utils/validateForm';
-import { useAthletesRegister } from '../register.context';
 import { useAthlete } from '../../useAthlete';
+import { useAthletesRegister } from '../register.context';
 
 export function BasicData() {
   const { innerWidth: width } = window;
@@ -68,7 +68,7 @@ export function BasicData() {
         return formRef.current?.setErrors(errors);
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       if (err.message === 'Usuário inativo') {
         return toast.error('Usuário inativo');
       }

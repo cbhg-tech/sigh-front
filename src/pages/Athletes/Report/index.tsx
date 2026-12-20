@@ -1,14 +1,12 @@
 import dayjs from 'dayjs';
-import * as XLSX from 'xlsx';
-import { saveAs } from 'file-saver';
-
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import * as XLSX from 'xlsx';
 import { Button } from '../../../components/Inputs/Button';
-import { useGetAthletesReport } from '../../../dataAccess/hooks/athlete/useGetAthletesReport';
-import { defineAthleteCategory } from '../../../services/defineAthleteCategory';
 import { useGlobal } from '../../../contexts/global.context';
+import { useGetAthletesReport } from '../../../dataAccess/hooks/athlete/useGetAthletesReport';
 import { Roles } from '../../../enums/Roles';
+import { defineAthleteCategory } from '../../../services/defineAthleteCategory';
 
 export function AthletesReportPage() {
   const navigate = useNavigate();
@@ -29,7 +27,7 @@ export function AthletesReportPage() {
     user.role === Roles.ADMINFEDERACAO
   ) {
     cleanedData = data.filter(
-      // @ts-ignore
+      // @ts-expect-error
       athlete => athlete.related.federationId === user?.relatedId,
     );
   }
@@ -71,18 +69,10 @@ export function AthletesReportPage() {
       };
     });
 
-    // @ts-ignore
     const worksheet = XLSX.utils.json_to_sheet(dataToExport);
-    const workbook = { Sheets: { data: worksheet }, SheetNames: ['data'] };
-    const excelBuffer = XLSX.write(workbook, {
-      bookType: 'xlsx',
-      type: 'array',
-    });
-    const data1 = new Blob([excelBuffer], {
-      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8',
-    });
-
-    saveAs(data1, 'relatorio-atletas.xlsx');
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'data');
+    XLSX.writeFile(workbook, 'relatorio-atletas.xlsx');
 
     setIsLoading(false);
   }

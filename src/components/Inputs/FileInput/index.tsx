@@ -1,9 +1,9 @@
-import { InputHTMLAttributes, useState } from 'react';
-import { ref, getDownloadURL, getBlob } from 'firebase/storage';
+import { getBlob, getDownloadURL, ref } from 'firebase/storage';
+import { type InputHTMLAttributes, useState } from 'react';
 import { IoCloseCircleOutline } from 'react-icons/io5';
 import { MdFileDownload } from 'react-icons/md';
-import { IconButton } from '../IconButton';
 import { storage } from '../../../app/FirebaseConfig';
+import { IconButton } from '../IconButton';
 
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   name: string;

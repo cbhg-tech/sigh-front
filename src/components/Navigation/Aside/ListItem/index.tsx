@@ -1,4 +1,4 @@
-import { IconBaseProps } from 'react-icons';
+import type { IconBaseProps } from 'react-icons';
 import { NavLink } from 'react-router-dom';
 
 interface IProps {

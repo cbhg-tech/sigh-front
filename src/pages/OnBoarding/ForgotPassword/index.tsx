@@ -1,15 +1,14 @@
-import { FormHandles } from '@unform/core';
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
 import { useRef } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
-
-import { OnBoardingContainer } from '..';
 import { Button } from '../../../components/Inputs/Button';
 import { Textfield } from '../../../components/Inputs/Textfield';
 import { useForgotPassword } from '../../../dataAccess/hooks/password/useForgotPassword';
 import { handleFormErrors } from '../../../utils/handleFormErrors';
 import { validateForm } from '../../../utils/validateForm';
+import { OnBoardingContainer } from '..';
 
 interface IForm {
   email: string;

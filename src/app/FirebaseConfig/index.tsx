@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
-import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
 import { connectAuthEmulator, getAuth } from 'firebase/auth';
+import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore';
 import { connectStorageEmulator, getStorage } from 'firebase/storage';
 
 const firebaseConfig = {
@@ -26,4 +26,4 @@ const auth = getAuth(app);
 
 auth.languageCode = 'pt-BR';
 
-export { app, db, auth, storage };
+export { app, auth, db, storage };

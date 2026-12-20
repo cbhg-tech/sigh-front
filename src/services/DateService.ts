@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
-import utc from 'dayjs/plugin/utc';
 import isBetweenPlugin from 'dayjs/plugin/isBetween';
+import utc from 'dayjs/plugin/utc';
 
 export function DateService() {
   dayjs.extend(utc);

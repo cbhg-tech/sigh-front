@@ -1,19 +1,19 @@
+import type { FormHandles } from '@unform/core';
 import { Form } from '@unform/web';
 import dayjs from 'dayjs';
-import * as Yup from 'yup';
-import { toast } from 'react-toastify';
 import { useRef } from 'react';
-import { FormHandles } from '@unform/core';
+import { toast } from 'react-toastify';
+import * as Yup from 'yup';
 import { Divider } from '../../../../components/Divider';
 import { Button } from '../../../../components/Inputs/Button';
 import { FileInput } from '../../../../components/Inputs/FileInput';
 import { Textfield } from '../../../../components/Inputs/Textfield';
 import { useGlobal } from '../../../../contexts/global.context';
 import { Status } from '../../../../enums/Status';
-import { validateForm } from '../../../../utils/validateForm';
-import { useAthletesRegister } from '../register.context';
 import { handleFormErrors } from '../../../../utils/handleFormErrors';
+import { validateForm } from '../../../../utils/validateForm';
 import { useAthlete } from '../../useAthlete';
+import { useAthletesRegister } from '../register.context';
 
 interface IFormData {
   rgNumber: string;
@@ -48,7 +48,6 @@ export function DocumentationUpload() {
         rgEmissionOrg: Yup.string().required('Órgão de emissão obrigatório'),
       });
 
-      // @ts-ignore
       await editDocuments({
         documentFiles: {
           ...documents,
@@ -72,7 +71,7 @@ export function DocumentationUpload() {
         return formRef.current?.setErrors(errors);
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       toast.error(err.message);
     }
   };

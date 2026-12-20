@@ -1,5 +1,6 @@
-import React, { SelectHTMLAttributes } from 'react';
-import { IconBaseProps } from 'react-icons';
+import type React from 'react';
+import type { SelectHTMLAttributes } from 'react';
+import type { IconBaseProps } from 'react-icons';
 
 import { MdErrorOutline } from 'react-icons/md';
 

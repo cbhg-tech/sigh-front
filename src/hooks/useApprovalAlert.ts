@@ -5,8 +5,8 @@ import { db } from '../app/FirebaseConfig';
 import { useGlobal } from '../contexts/global.context';
 import { Roles } from '../enums/Roles';
 import { Status } from '../enums/Status';
-import { IUser } from '../types/User';
-import { IUserApproval } from '../types/UserApproval';
+import type { IUser } from '../types/User';
+import type { IUserApproval } from '../types/UserApproval';
 import { checkIfAthleteIsActiveOrPending } from '../utils/checkIfAthleteIsActiveOrPending';
 import { useHasPermission } from './useHasPermission';
 

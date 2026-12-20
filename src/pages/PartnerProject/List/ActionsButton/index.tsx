@@ -1,11 +1,11 @@
-import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import { ListActionButtons } from '../../../../components/ListActionButtons';
-import { useDeleteTeam } from '../../../../dataAccess/hooks/team/useDeleteTeam';
-import { useHasPermission } from '../../../../hooks/useHasPermission';
-import { Roles } from '../../../../enums/Roles';
 import { useGlobal } from '../../../../contexts/global.context';
 import { useDeletePartnerProject } from '../../../../dataAccess/hooks/partnerProject/useDeletePartnerProject';
+import { useDeleteTeam } from '../../../../dataAccess/hooks/team/useDeleteTeam';
+import { Roles } from '../../../../enums/Roles';
+import { useHasPermission } from '../../../../hooks/useHasPermission';
 
 interface IProps {
   id: string;

@@ -1,4 +1,4 @@
-import { ITeam } from './Team';
+import type { ITeam } from './Team';
 
 export interface ITechnicalOfficer {
   id?: string;

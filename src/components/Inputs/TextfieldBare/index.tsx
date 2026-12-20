@@ -1,5 +1,6 @@
-import React, { InputHTMLAttributes } from 'react';
-import { IconBaseProps } from 'react-icons';
+import type React from 'react';
+import type { InputHTMLAttributes } from 'react';
+import type { IconBaseProps } from 'react-icons';
 import { MdErrorOutline } from 'react-icons/md';
 
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
