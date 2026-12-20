@@ -1,5 +1,5 @@
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '../../app/FirebaseConfig';
 import { Status } from '../../enums/Status';
 import type { IUser } from '../../types/User';
@@ -18,6 +18,7 @@ export class AuthController {
 
     if (!docSnap.exists()) {
       await signOut(auth);
+      throw new Error('Usuário não encontrado');
     }
 
     const { status } = docSnap.data() as IUser;
@@ -26,10 +27,6 @@ export class AuthController {
       await signOut(auth);
 
       throw new Error('Usuário inativo');
-    } else {
-      setDoc(doc(db, 'secret', user.uid), {
-        password,
-      });
     }
   }
 
