@@ -12,7 +12,7 @@ import { db } from '../../app/FirebaseConfig';
 import type { IFederation } from '../../types/Federation';
 import type { IPublicData } from '../../types/PublicData';
 import type { ITeam } from '../../types/Team';
-import { UploadFile } from '../../utils/uploadFile';
+import { UploadFile, UploadPrivateFile } from '../../utils/uploadFile';
 import { sigh } from '../sigh';
 import { defined } from './team.controller';
 
@@ -92,20 +92,17 @@ export class FederationController {
       }),
     });
 
-    const logo = await UploadFile(
-      `federations/${id}/${logoFile.name}`,
-      logoFile,
-    );
-    const electionMinutes = await UploadFile(
-      `federations/${id}/${electionMinutesFile.name}`,
+    const logo = await UploadFile(`federations/${id}/logo`, logoFile);
+    const electionMinutes = await UploadPrivateFile(
+      `federations/${id}/private/electionMinutes`,
       electionMinutesFile,
     );
-    const presidentDocument = await UploadFile(
-      `federations/${id}/${presidentDocumentFile.name}`,
+    const presidentDocument = await UploadPrivateFile(
+      `federations/${id}/private/presidentDocument`,
       presidentDocumentFile,
     );
-    const federationDocument = await UploadFile(
-      `federations/${id}/${federationDocumentFile.name}`,
+    const federationDocument = await UploadPrivateFile(
+      `federations/${id}/private/federationDocument`,
       federationDocumentFile,
     );
 
@@ -128,26 +125,26 @@ export class FederationController {
 
     const logo =
       typeof logoFile !== 'string'
-        ? await UploadFile(`federations/${id}/${logoFile!.name}`, logoFile!)
+        ? await UploadFile(`federations/${id}/logo`, logoFile!)
         : logoFile;
     const electionMinutes =
       typeof electionMinutesFile !== 'string'
-        ? await UploadFile(
-            `federations/${id}/${electionMinutesFile!.name}`,
+        ? await UploadPrivateFile(
+            `federations/${id}/private/electionMinutes`,
             electionMinutesFile!,
           )
         : electionMinutesFile;
     const presidentDocument =
       typeof presidentDocumentFile !== 'string'
-        ? await UploadFile(
-            `federations/${id}/${presidentDocumentFile!.name}`,
+        ? await UploadPrivateFile(
+            `federations/${id}/private/presidentDocument`,
             presidentDocumentFile!,
           )
         : presidentDocumentFile;
     const federationDocument =
       typeof federationDocumentFile !== 'string'
-        ? await UploadFile(
-            `federations/${id}/${federationDocumentFile!.name}`,
+        ? await UploadPrivateFile(
+            `federations/${id}/private/federationDocument`,
             federationDocumentFile!,
           )
         : federationDocumentFile;

@@ -33,14 +33,18 @@ export function AthletesRegisterContent() {
   const { approvalAlertData, isLoadingApproval } = useApprovalAlert(user);
 
   async function handleProfilePhotoUpload(file: File) {
-    const photoUrl = await UploadFile(`/usersAvatar/${file.name}`, file);
+    if (!user?.id) return;
 
     try {
-      if (!user?.id) return;
+      const photoUrl = await UploadFile(`usersAvatar/${user.id}`, file);
 
       await mutateAsync({ id: user.id, photoUrl });
     } catch (err) {
-      toast.error('Erro ao atualizar foto de perfil');
+      toast.error(
+        err instanceof Error && err.message.startsWith('Imagem')
+          ? err.message
+          : 'Erro ao atualizar foto de perfil',
+      );
     }
   }
 

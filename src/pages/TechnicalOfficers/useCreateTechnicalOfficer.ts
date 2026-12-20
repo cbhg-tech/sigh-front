@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { addDoc, collection, doc, getDoc, updateDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
@@ -8,7 +8,7 @@ import { Roles } from '../../enums/Roles';
 import { useHasPermission } from '../../hooks/useHasPermission';
 import type { ITechnicalOfficer } from '../../types/TechnicalOfficer';
 import { handleFormErrors } from '../../utils/handleFormErrors';
-import { UploadFile } from '../../utils/uploadFile';
+import { UploadPrivateFile } from '../../utils/uploadFile';
 import { validateForm } from '../../utils/validateForm';
 
 interface IProps {
@@ -21,7 +21,8 @@ export interface IForm {
   phone: string;
   gender: string;
   birthDate: string;
-  document?: File;
+  document?: string;
+  documentFile?: File;
 }
 
 export const useCreateTechnicalOfficer = ({ isDisplayMode }: IProps) => {
@@ -45,7 +46,7 @@ export const useCreateTechnicalOfficer = ({ isDisplayMode }: IProps) => {
 
     if (!isAdmin) return;
 
-    const { document } = data;
+    const { documentFile: file, ...fields } = data;
 
     try {
       await validateForm(data, {
@@ -59,37 +60,35 @@ export const useCreateTechnicalOfficer = ({ isDisplayMode }: IProps) => {
       });
 
       if (!id) {
-        if (!document) {
+        if (!file) {
           toast.error('É necessário enviar o documento de identificação');
           return;
         }
 
-        const res = await addDoc(collection(db, 'technicalOfficers'), {
-          ...data,
+        // The ID exists before the upload, so each official keeps a separate file.
+        const ref = doc(collection(db, 'technicalOfficers'));
+        const path = await UploadPrivateFile(
+          `technicalOfficers/${ref.id}`,
+          file,
+        );
+
+        await setDoc(ref, {
+          ...fields,
+          documentFile: path,
           relatedId: 'CBHG - Administração',
           createdAt: new Date(),
           updatedAt: new Date(),
         });
 
-        const documentUrl = await UploadFile(
-          `technicalOfficers/cbhg`,
-          document,
-        );
-
-        await updateDoc(doc(db, 'technicalOfficers', res.id), {
-          documentFile: documentUrl,
-        });
-
         toast.success('Oficial técnico criado com sucesso');
       } else {
-        const documentUrl =
-          typeof document !== 'string'
-            ? await UploadFile(`technicalOfficers/cbhg`, document!)
-            : document;
+        const documentFile = file
+          ? await UploadPrivateFile(`technicalOfficers/${id}`, file)
+          : undefined;
 
         await updateDoc(doc(db, 'technicalOfficers', id!), {
-          ...data,
-          documentUrl,
+          ...fields,
+          ...(documentFile ? { documentFile } : {}),
           updatedAt: new Date(),
         });
 

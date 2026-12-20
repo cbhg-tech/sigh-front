@@ -1,4 +1,4 @@
-// Run against a dedicated local Firestore emulator after building Functions.
+// Run against dedicated local Firestore and Storage emulators after building Functions.
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const {createRequire}=require('node:module');
@@ -9,7 +9,7 @@ const projectId='demo-sigh';
 const host=process.env.FIRESTORE_EMULATOR_HOST;
 assert.match(host??'',/^127\.0\.0\.1:\d+$/);
 process.env.GCLOUD_PROJECT=projectId;
-process.env.FIREBASE_CONFIG=JSON.stringify({projectId});
+process.env.FIREBASE_CONFIG=JSON.stringify({projectId,storageBucket:'demo-sigh.appspot.com'});
 const backend=createRequire(require.resolve('../functions/package.json'));
 const {sighData}=backend('./dist/index.js');
 const db=backend('firebase-admin/firestore').getFirestore();
@@ -78,7 +78,7 @@ test('Firestore and privileged operations',async t=>{
  assert.equal((await user.get()).get('status'),'Ativo');
  });
  await t.test('transfer feed excludes receipts, decisions restricted to each step',async()=>{
- const request={id:'move',destinationTeamId:'b',transferData:'2026-12-01',obs:'private',documents:{cbhgPaymentVoucher:'https://firebasestorage.googleapis.com/v0/b/sigh-f656a.appspot.com/o/athletes%2Fu%2Ftransfers%2Fmove%2FcbhgPaymentVoucher?token=private'}};
+ const request={id:'move',destinationTeamId:'b',transferData:'2026-12-01',obs:'private',documents:{cbhgPaymentVoucher:'https://firebasestorage.googleapis.com/v0/b/demo-sigh.appspot.com/o/athletes%2Fu%2Ftransfers%2Fmove%2FcbhgPaymentVoucher?token=private'}};
  await call('u','requestTransfer',request);
  await denied(call('v','transfer',{id:'move'}));
  await denied(getDoc(doc(u,'transfers/move')));
@@ -115,5 +115,34 @@ test('Firestore and privileged operations',async t=>{
  await call('cb','syncOrganization',{type:'teams',id:'b'});
  assert.equal((await db.doc('public/teams').get()).get('list')[0].name,'New');
  await denied(call('ca','syncOrganization',{type:'teams',id:'b'}));
+ });
+ await t.test('private files open only for authorized callers',async()=>{
+ const bucket=backend('firebase-admin/storage').getStorage().bucket();
+ const save=(path,body)=>bucket.file(path).save(Buffer.from(body),{contentType:'application/pdf'});
+ await save('athletes/u/documents/noc','noc-bytes');
+ await save('athletes/u/transfers/move/cbhgPaymentVoucher','receipt');
+ await save('teams/b/private/teamDocument','team-doc');
+ await save('federations/g/private/federationDocument','fed-doc');
+ await db.doc('users/u').update({'athleteProfile.documents':{noc:'athletes/u/documents/noc'}});
+ // Old records keep a download link; the backend resolves it to the same path.
+ await db.doc('transfers/move').update({'documents.cbhgPaymentVoucher':'https://firebasestorage.googleapis.com/v0/b/demo-sigh.appspot.com/o/athletes%2Fu%2Ftransfers%2Fmove%2FcbhgPaymentVoucher?alt=media&token=old'});
+ await db.doc('teams/b').update({teamDocument:'teams/b/private/teamDocument'});
+ await db.doc('federations/g').set({name:'G',federationDocument:'federations/g/private/federationDocument'});
+ const open=(uid,kind,id,field)=>call(uid,'file',{kind,id,field});
+ const body=async(...args)=>Buffer.from((await open(...args)).data,'base64').toString();
+ // u moved to club b (federation g) in the transfer test.
+ for(const uid of ['u','cb','fb','root'])assert.equal(await body(uid,'athlete','u','noc'),'noc-bytes');
+ for(const uid of ['v','ca','fa'])await denied(open(uid,'athlete','u','noc'));
+ for(const uid of ['u','ca','cb','fa','fb','root'])assert.equal(await body(uid,'transfer','move','cbhgPaymentVoucher'),'receipt');
+ await denied(open('v','transfer','move','cbhgPaymentVoucher'));
+ for(const uid of ['cb','fb','root'])assert.equal(await body(uid,'team','b','teamDocument'),'team-doc');
+ for(const uid of ['ca','fa','v'])await denied(open(uid,'team','b','teamDocument'));
+ for(const uid of ['fb','root'])assert.equal(await body(uid,'federation','g','federationDocument'),'fed-doc');
+ for(const uid of ['fa','cb','v'])await denied(open(uid,'federation','g','federationDocument'));
+ // A record may not point at another record's file.
+ await db.doc('users/v').update({'athleteProfile.documents':{noc:'athletes/u/documents/noc'}});
+ await denied(open('v','athlete','v','noc'));
+ await assert.rejects(open('root','athlete','u','unknown'),{code:'invalid-argument'});
+ await assert.rejects(open('root','athlete','u','medicalCertificate'),{code:'not-found'});
  });
 });

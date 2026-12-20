@@ -165,7 +165,11 @@ export function FederationRegisterPage() {
             onChange={e =>
               setFiles({ ...files, federationDocument: e.target.files?.[0] })
             }
-            url={federationData?.federationDocument || ''}
+            file={
+              federationData?.federationDocument && id
+                ? { kind: 'federation', id: id, field: 'federationDocument' }
+                : null
+            }
           />
         </div>
         <div className="col-span-1 md:col-span-6">
@@ -192,7 +196,11 @@ export function FederationRegisterPage() {
             onChange={e =>
               setFiles({ ...files, presidentDocument: e.target.files?.[0] })
             }
-            url={federationData?.presidentDocument || ''}
+            file={
+              federationData?.presidentDocument && id
+                ? { kind: 'federation', id: id, field: 'presidentDocument' }
+                : null
+            }
           />
           <FileInput
             name="election-file"
@@ -200,7 +208,11 @@ export function FederationRegisterPage() {
             onChange={e =>
               setFiles({ ...files, electionMinutes: e.target.files?.[0] })
             }
-            url={federationData?.electionMinutes || ''}
+            file={
+              federationData?.electionMinutes && id
+                ? { kind: 'federation', id: id, field: 'electionMinutes' }
+                : null
+            }
           />
         </div>
         {error && (

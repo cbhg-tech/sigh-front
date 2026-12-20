@@ -1,8 +1,63 @@
 rules_version = '2';
+// INTERIM rules: no Firestore lookups, because the Storage service agent does
+// not yet hold roles/firebaserules.firestoreServiceAgent. Organization folders
+// only require a login until then. Deploy storage.full.rules once the owner
+// grants the role. See AUDIT.md #3.
+//
+// Private files are never read by clients: the sighData `file` action checks
+// access and returns them. Only logos and avatars are readable here.
 service firebase.storage {
   match /b/{bucket}/o {
-    match /{allPaths=**} {
-      allow read, write: if request.auth!=null;
+    function signedIn() {
+      return request.auth != null;
     }
+    function owner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function fits() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+    function document() {
+      return fits() && request.resource.contentType.matches('application/pdf|image/(jpeg|png|webp)');
+    }
+    function image() {
+      return fits() && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    match /athletes/{uid}/documents/{kind} {
+      allow create, update: if owner(uid) && document()
+        && kind in ['personalDocument', 'medicalCertificate', 'commitmentTerm', 'noc'];
+    }
+    match /athletes/{uid}/transfers/{transfer}/{kind} {
+      allow create, update: if owner(uid) && document()
+        && kind in ['cbhgPaymentVoucher', 'federationPaymentVoucher'];
+    }
+    match /teams/{team}/logo {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && image();
+    }
+    match /teams/{team}/private/{kind} {
+      allow create, update: if signedIn() && document()
+        && kind in ['electionMinutes', 'presidentDocument', 'teamDocument'];
+    }
+    match /federations/{id}/logo {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && image();
+    }
+    match /federations/{id}/private/{kind} {
+      allow create, update: if signedIn() && document()
+        && kind in ['electionMinutes', 'presidentDocument', 'federationDocument'];
+    }
+    match /technicalComittee/{team}/{member} {
+      allow create, update: if signedIn() && document();
+    }
+    match /technicalOfficers/{officer} {
+      allow create, update: if signedIn() && document();
+    }
+    match /usersAvatar/{uid} {
+      allow read: if signedIn();
+      allow create, update: if owner(uid) && image();
+    }
+    // Everything else, including the old shared folders, is denied.
   }
 }

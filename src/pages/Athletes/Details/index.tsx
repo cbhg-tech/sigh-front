@@ -2,6 +2,7 @@ import { MdInfo, MdOpenInNew } from 'react-icons/md';
 import { useParams } from 'react-router-dom';
 import { Alert } from '../../../components/Alert';
 import { Badge } from '../../../components/Badge';
+import { PrivateFileLink } from '../../../components/PrivateFileLink';
 import { useGlobal } from '../../../contexts/global.context';
 import { useGetOneAthlete } from '../../../dataAccess/hooks/athlete/useGetOneAthlete';
 import { Roles } from '../../../enums/Roles';
@@ -111,63 +112,41 @@ export function AthleteDetailsPage() {
               <h2 className="text-3xl text-light-on-surface my-4">
                 Documentos
               </h2>
-              <a
-                href={personalDocument}
-                target="_blank"
-                download
-                rel="noreferrer"
-                className="flex items-center gap-2"
+              <PrivateFileLink
+                file={{ kind: 'athlete', id: id!, field: 'personalDocument' }}
               >
-                <MdOpenInNew size="1.25rem" className="text-light-on-surface" />
                 Documento pessoal
-              </a>
+              </PrivateFileLink>
               <br />
             </>
           )}
 
           {commitmentTerm && (
             <>
-              <a
-                href={commitmentTerm}
-                target="_blank"
-                download
-                rel="noreferrer"
-                className="flex items-center gap-2"
+              <PrivateFileLink
+                file={{ kind: 'athlete', id: id!, field: 'commitmentTerm' }}
               >
-                <MdOpenInNew size="1.25rem" className="text-light-on-surface" />
                 Termo de compromisso
-              </a>
+              </PrivateFileLink>
               <br />
             </>
           )}
 
           {medicalCertificate && (
             <>
-              <a
-                href={medicalCertificate}
-                target="_blank"
-                download
-                rel="noreferrer"
-                className="flex items-center gap-2"
+              <PrivateFileLink
+                file={{ kind: 'athlete', id: id!, field: 'medicalCertificate' }}
               >
-                <MdOpenInNew size="1.25rem" className="text-light-on-surface" />
                 Certificado médico
-              </a>
+              </PrivateFileLink>
               <br />
             </>
           )}
 
           {noc && (
-            <a
-              href={noc}
-              target="_blank"
-              download
-              rel="noreferrer"
-              className="flex items-center gap-2"
-            >
-              <MdOpenInNew size="1.25rem" className="text-light-on-surface" />
+            <PrivateFileLink file={{ kind: 'athlete', id: id!, field: 'noc' }}>
               NOC
-            </a>
+            </PrivateFileLink>
           )}
         </p>
       </>

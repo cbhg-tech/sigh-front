@@ -7,6 +7,7 @@ import { Badge } from '../../../components/Badge';
 import { Divider } from '../../../components/Divider';
 import { Button } from '../../../components/Inputs/Button';
 import { MultineTextfieldBare } from '../../../components/Inputs/MultilineTextfieldBare';
+import { PrivateFileLink } from '../../../components/PrivateFileLink';
 import { useGlobal } from '../../../contexts/global.context';
 import { useUpdateTransferDetails } from '../../../dataAccess/hooks/transfer/useUpdateTransferDetail';
 import { Status } from '../../../enums/Status';
@@ -96,29 +97,27 @@ export function TransferApprovalWorkflow({ isDisplayOnly }: IProps) {
             <strong>Observação: </strong>
             {oneTransfer.obs || 'Nenhuma observação'}
           </p>
-          <a
-            href={oneTransfer.documents.cbhgPaymentVoucher}
-            target="_blank"
-            download
-            rel="noreferrer"
-            className="flex items-center gap-2"
+          <PrivateFileLink
+            file={{
+              kind: 'transfer',
+              id: oneTransfer.id!,
+              field: 'cbhgPaymentVoucher',
+            }}
           >
-            <MdOpenInNew size="1.25rem" className="text-light-on-surface" />
             Comprovante de pagamento da CBHG
-          </a>
+          </PrivateFileLink>
           <br />
           {oneTransfer.documents.federationPaymentVoucher && (
             <>
-              <a
-                href={oneTransfer.documents.federationPaymentVoucher}
-                target="_blank"
-                download
-                rel="noreferrer"
-                className="flex items-center gap-2"
+              <PrivateFileLink
+                file={{
+                  kind: 'transfer',
+                  id: oneTransfer.id!,
+                  field: 'federationPaymentVoucher',
+                }}
               >
-                <MdOpenInNew size="1.25rem" className="text-light-on-surface" />
                 Comprovante de pagamento da federação
-              </a>
+              </PrivateFileLink>
               <br />
             </>
           )}

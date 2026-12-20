@@ -201,7 +201,16 @@ export function TransferRequestPage() {
                     name="federationPaymentVoucher"
                     label="Comprovante de pagamento do federação"
                     hint="Opcional"
-                    url={userTransfer?.documents.federationPaymentVoucher}
+                    file={
+                      userTransfer?.documents.federationPaymentVoucher &&
+                      userTransfer.id
+                        ? {
+                            kind: 'transfer',
+                            id: userTransfer.id,
+                            field: 'federationPaymentVoucher',
+                          }
+                        : null
+                    }
                     onChange={e =>
                       setFiles({
                         ...files,
@@ -215,7 +224,16 @@ export function TransferRequestPage() {
                     name="cbhgPaymentVoucher"
                     label="Comprovante de pagamento da CBHG"
                     hint="Obrigatório"
-                    url={userTransfer?.documents.cbhgPaymentVoucher}
+                    file={
+                      userTransfer?.documents.cbhgPaymentVoucher &&
+                      userTransfer.id
+                        ? {
+                            kind: 'transfer',
+                            id: userTransfer.id,
+                            field: 'cbhgPaymentVoucher',
+                          }
+                        : null
+                    }
                     onChange={e =>
                       setFiles({
                         ...files,

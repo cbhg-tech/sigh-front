@@ -117,7 +117,11 @@ export function DocumentationUpload() {
                   personalDocument: e.target.files?.[0] || null,
                 }))
               }
-              url={user?.athleteProfile?.documents?.personalDocument || ''}
+              file={
+                user?.athleteProfile?.documents?.personalDocument && user.id
+                  ? { kind: 'athlete', id: user.id, field: 'personalDocument' }
+                  : null
+              }
             />
           </div>
           <div className="col-span-1">
@@ -131,7 +135,15 @@ export function DocumentationUpload() {
                   medicalCertificate: e.target.files?.[0] || null,
                 }))
               }
-              url={user?.athleteProfile?.documents?.medicalCertificate || ''}
+              file={
+                user?.athleteProfile?.documents?.medicalCertificate && user.id
+                  ? {
+                      kind: 'athlete',
+                      id: user.id,
+                      field: 'medicalCertificate',
+                    }
+                  : null
+              }
             />
           </div>
           <div className="col-span-1">
@@ -145,7 +157,11 @@ export function DocumentationUpload() {
                   commitmentTerm: e.target.files?.[0] || null,
                 }))
               }
-              url={user?.athleteProfile?.documents?.commitmentTerm || ''}
+              file={
+                user?.athleteProfile?.documents?.commitmentTerm && user.id
+                  ? { kind: 'athlete', id: user.id, field: 'commitmentTerm' }
+                  : null
+              }
             />
           </div>
           <div className="col-span-1">
@@ -159,7 +175,11 @@ export function DocumentationUpload() {
                   noc: e.target.files?.[0] || null,
                 }))
               }
-              url={user?.athleteProfile?.documents?.noc || ''}
+              file={
+                user?.athleteProfile?.documents?.noc && user.id
+                  ? { kind: 'athlete', id: user.id, field: 'noc' }
+                  : null
+              }
             />
           </div>
           <div className="col-span-1 lg:col-span-2 mt-4">

@@ -4,7 +4,7 @@ import {
   getFirestore,
   Timestamp,
 } from 'firebase-admin/firestore';
-import { actor, id, requireAccess, text } from './access';
+import { actor, id, requireAccess, storagePath, text } from './access';
 
 const active = 'Ativo',
   pending = 'Pendente',
@@ -68,19 +68,9 @@ export async function reviewAthlete(uid: string, input: DocumentData) {
 }
 
 function receipt(value: unknown, uid: string, key: string, name: string) {
-  const url = text(value, 2048);
-  const file = new URL(url);
-  requireAccess(
-    file.origin === 'https://firebasestorage.googleapis.com' &&
-      decodeURIComponent(file.pathname) ===
-        '/v0/b/sigh-f656a.appspot.com/o/athletes/' +
-          uid +
-          '/transfers/' +
-          key +
-          '/' +
-          name,
-  );
-  return url;
+  const path = storagePath(value);
+  requireAccess(path === `athletes/${uid}/transfers/${key}/${name}`);
+  return path;
 }
 
 const steps = [

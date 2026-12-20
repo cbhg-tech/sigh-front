@@ -4,6 +4,7 @@ import { Timestamp } from 'firebase-admin/firestore';
 import { HttpsError, onCall, onRequest } from 'firebase-functions/v2/https';
 import { actor } from './access';
 import { createManager, register } from './accounts';
+import { privateFile } from './files';
 import { directory, syncOrganization, transfers } from './views';
 import {
   reopenApproval,
@@ -42,6 +43,8 @@ export const sighData = onCall(async req => {
   const { uid, token } = req.auth;
   const input = req.data;
   switch (input?.action) {
+    case 'file':
+      return privateFile(await actor(uid), input);
     case 'register':
       await register(uid, token.email, input);
       break;

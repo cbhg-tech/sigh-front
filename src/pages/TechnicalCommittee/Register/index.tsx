@@ -193,7 +193,11 @@ export function TechnicalCommitteeRegisterPage({ isDisplayMode }: IProps) {
             hint="Obrigatório para todos"
             onChange={e => setDocument(e.target.files?.[0] || null)}
             disabled={isDisplayMode}
-            url={technicalComitteeData?.documentFile || ''}
+            file={
+              technicalComitteeData?.documentFile && id
+                ? { kind: 'committee', id: id, field: 'documentFile' }
+                : null
+            }
           />
         </div>
         {!isDisplayMode && (

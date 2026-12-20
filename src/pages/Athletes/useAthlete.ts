@@ -3,7 +3,7 @@ import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
 import { useGlobal } from '../../contexts/global.context';
 import type { IAthlete } from '../../types/Athlete';
-import { UploadFile } from '../../utils/uploadFile';
+import { UploadPrivateFile } from '../../utils/uploadFile';
 import type { IAthletesDocuments } from './Register/register.context';
 
 export interface BasicData extends Omit<IAthlete, 'registerNumber'> {
@@ -78,25 +78,28 @@ export const useAthlete = () => {
         } = data.documentFiles;
 
         if (ctFIle) {
-          commitmentTerm = await UploadFile(
+          commitmentTerm = await UploadPrivateFile(
             `athletes/${user.id}/documents/commitmentTerm`,
             ctFIle,
           );
         }
 
         if (mcFile) {
-          medicalCertificate = await UploadFile(
+          medicalCertificate = await UploadPrivateFile(
             `athletes/${user.id}/documents/medicalCertificate`,
             mcFile,
           );
         }
 
         if (nocFile) {
-          noc = await UploadFile(`athletes/${user.id}/documents/noc`, nocFile);
+          noc = await UploadPrivateFile(
+            `athletes/${user.id}/documents/noc`,
+            nocFile,
+          );
         }
 
         if (pdFile) {
-          personalDocument = await UploadFile(
+          personalDocument = await UploadPrivateFile(
             `athletes/${user.id}/documents/personalDocument`,
             pdFile,
           );

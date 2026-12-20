@@ -12,7 +12,7 @@ import {
 import { db } from '../../app/FirebaseConfig';
 import type { IPublicData } from '../../types/PublicData';
 import type { ITeam } from '../../types/Team';
-import { UploadFile } from '../../utils/uploadFile';
+import { UploadFile, UploadPrivateFile } from '../../utils/uploadFile';
 import { sigh } from '../sigh';
 
 export function defined<T extends object>(data: T) {
@@ -107,17 +107,17 @@ export class TeamController {
       teams: arrayUnion(id),
     });
 
-    const logo = await UploadFile(`teams/${id}/${logoFile.name}`, logoFile);
-    const electionMinutes = await UploadFile(
-      `teams/${id}/${electionMinutesFile.name}`,
+    const logo = await UploadFile(`teams/${id}/logo`, logoFile);
+    const electionMinutes = await UploadPrivateFile(
+      `teams/${id}/private/electionMinutes`,
       electionMinutesFile,
     );
-    const presidentDocument = await UploadFile(
-      `teams/${id}/${presidentDocumentFile.name}`,
+    const presidentDocument = await UploadPrivateFile(
+      `teams/${id}/private/presidentDocument`,
       presidentDocumentFile,
     );
-    const teamDocument = await UploadFile(
-      `teams/${id}/${teamDocumentFile.name}`,
+    const teamDocument = await UploadPrivateFile(
+      `teams/${id}/private/teamDocument`,
       teamDocumentFile,
     );
 
@@ -153,26 +153,26 @@ export class TeamController {
 
     const logo =
       typeof logoFile !== 'string'
-        ? await UploadFile(`teams/${id}/${logoFile!.name}`, logoFile!)
+        ? await UploadFile(`teams/${id}/logo`, logoFile!)
         : logoFile;
     const electionMinutes =
       typeof electionMinutesFile !== 'string'
-        ? await UploadFile(
-            `teams/${id}/${electionMinutesFile!.name}`,
+        ? await UploadPrivateFile(
+            `teams/${id}/private/electionMinutes`,
             electionMinutesFile!,
           )
         : electionMinutesFile;
     const presidentDocument =
       typeof presidentDocumentFile !== 'string'
-        ? await UploadFile(
-            `teams/${id}/${presidentDocumentFile!.name}`,
+        ? await UploadPrivateFile(
+            `teams/${id}/private/presidentDocument`,
             presidentDocumentFile!,
           )
         : presidentDocumentFile;
     const teamDocument =
       typeof teamDocumentFile !== 'string'
-        ? await UploadFile(
-            `teams/${id}/${teamDocumentFile!.name}`,
+        ? await UploadPrivateFile(
+            `teams/${id}/private/teamDocument`,
             teamDocumentFile!,
           )
         : teamDocumentFile;

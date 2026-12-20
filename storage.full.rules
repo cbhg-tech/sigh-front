@@ -1,0 +1,78 @@
+rules_version = '2';
+// Full rules. They need the Storage service agent to hold
+// roles/firebaserules.firestoreServiceAgent. Once granted, copy this file to
+// storage.rules and deploy. See AUDIT.md #3.
+// Private files are never read by clients: the sighData `file` action checks
+// access and returns them. Only logos and avatars are readable here.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function me() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
+    }
+    function active() {
+      return signedIn() && me().status == 'Ativo';
+    }
+    function admin() {
+      return active() && me().role == 'ADMIN';
+    }
+    function club(id) {
+      return active() && me().role == 'ADMINCLUBE' && me().relatedId == id;
+    }
+    function federation(id) {
+      return active() && me().role == 'ADMINFEDERACAO' && me().relatedId == id;
+    }
+    function athlete(uid) {
+      return signedIn() && request.auth.uid == uid && me().role == 'USER';
+    }
+    function fits() {
+      return request.resource.size < 5 * 1024 * 1024;
+    }
+    function document() {
+      return fits() && request.resource.contentType.matches('application/pdf|image/(jpeg|png|webp)');
+    }
+    function image() {
+      return fits() && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    match /athletes/{uid}/documents/{kind} {
+      allow create, update: if athlete(uid) && document()
+        && kind in ['personalDocument', 'medicalCertificate', 'commitmentTerm', 'noc'];
+    }
+    match /athletes/{uid}/transfers/{transfer}/{kind} {
+      allow create, update: if athlete(uid) && active() && document()
+        && kind in ['cbhgPaymentVoucher', 'federationPaymentVoucher'];
+    }
+    match /teams/{team}/logo {
+      allow read: if signedIn();
+      allow create, update: if (admin() || club(team)) && image();
+    }
+    match /teams/{team}/private/{kind} {
+      allow create, update: if (admin() || club(team)) && document()
+        && kind in ['electionMinutes', 'presidentDocument', 'teamDocument'];
+    }
+    match /federations/{id}/logo {
+      allow read: if signedIn();
+      allow create, update: if (admin() || federation(id)) && image();
+    }
+    match /federations/{id}/private/{kind} {
+      allow create, update: if (admin() || federation(id)) && document()
+        && kind in ['electionMinutes', 'presidentDocument', 'federationDocument'];
+    }
+    match /technicalComittee/{team}/{member} {
+      allow create, update: if (admin() || club(team)) && document();
+    }
+    match /technicalOfficers/{officer} {
+      allow create, update: if admin() && document();
+    }
+    match /usersAvatar/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == uid && image();
+    }
+    // Everything else, including the old shared folders, is denied.
+    // These rules read Firestore: the Storage service agent needs
+    // the roles/firebaserules.firestoreServiceAgent role.
+  }
+}

@@ -1,15 +1,15 @@
 import {
-  addDoc,
   collection,
   deleteDoc,
   doc,
   getDoc,
+  setDoc,
   updateDoc,
 } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
 import type { ITeam } from '../../types/Team';
 import type { ITechnicialCommittee } from '../../types/TechnicialCommittee';
-import { UploadFile } from '../../utils/uploadFile';
+import { UploadPrivateFile } from '../../utils/uploadFile';
 import { sigh } from '../sigh';
 
 export interface ICreateTechnicalComittee
@@ -30,24 +30,19 @@ export interface IUpdateTechnicalComittee
 
 export class TechnicalComitteeController {
   public async create(data: ICreateTechnicalComittee) {
-    const { documentFile, relatedId } = data;
-
-    // @ts-expect-error
-    delete data.documentFile;
-
-    const res = await addDoc(collection(db, 'technicalComittee'), {
-      ...data,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    });
-
-    const documentUrl = await UploadFile(
-      `technicalComittee/${relatedId}`,
+    const { documentFile, ...member } = data;
+    // The ID exists before the upload, so each member keeps a separate file.
+    const ref = doc(collection(db, 'technicalComittee'));
+    const path = await UploadPrivateFile(
+      `technicalComittee/${member.relatedId}/${ref.id}`,
       documentFile,
     );
 
-    await updateDoc(doc(db, 'technicalComittee', res.id), {
-      documentFile: documentUrl,
+    await setDoc(ref, {
+      ...member,
+      documentFile: path,
+      createdAt: new Date(),
+      updatedAt: new Date(),
     });
   }
 
@@ -67,14 +62,17 @@ export class TechnicalComitteeController {
   public async update(data: IUpdateTechnicalComittee) {
     const { id, documentFile, relatedId } = data;
 
-    const documentUrl =
+    const path =
       typeof documentFile !== 'string'
-        ? await UploadFile(`technicalComittee/${relatedId}`, documentFile)
+        ? await UploadPrivateFile(
+            `technicalComittee/${relatedId}/${id}`,
+            documentFile,
+          )
         : documentFile;
 
     await updateDoc(doc(db, 'technicalComittee', id!), {
       ...data,
-      documentUrl,
+      documentFile: path,
       updatedAt: new Date(),
     });
   }

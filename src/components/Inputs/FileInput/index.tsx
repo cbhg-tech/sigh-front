@@ -1,19 +1,24 @@
-import { getBlob, getDownloadURL, ref } from 'firebase/storage';
 import { type InputHTMLAttributes, useState } from 'react';
 import { IoCloseCircleOutline } from 'react-icons/io5';
 import { MdFileDownload } from 'react-icons/md';
-import { storage } from '../../../app/FirebaseConfig';
+import { toast } from 'react-toastify';
+import {
+  type IPrivateFile,
+  openPrivateFile,
+} from '../../../utils/openPrivateFile';
 import { IconButton } from '../IconButton';
 
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   name: string;
   label: string;
   hint?: string;
+  // A public image link, or a private file opened through the backend.
   url?: string;
+  file?: IPrivateFile | null;
 }
 
-export function FileInput({ name, label, hint, url, ...rest }: IProps) {
-  const [showInput, setShowInput] = useState(!url);
+export function FileInput({ name, label, hint, url, file, ...rest }: IProps) {
+  const [showInput, setShowInput] = useState(!url && !file);
 
   const handleDownload = (url: string) => {
     fetch(url).then(response => {
@@ -32,12 +37,20 @@ export function FileInput({ name, label, hint, url, ...rest }: IProps) {
     <div className="flex-1">
       {!showInput && (
         <div className="flex justify-between gap-4">
-          <p className="block leading-10 max-w-[400px] line-clamp-1">{url}</p>
+          <p className="block leading-10 max-w-[400px] line-clamp-1">
+            {url || 'Arquivo enviado'}
+          </p>
           <div>
-            {url && (
+            {(url || file) && (
               <IconButton
                 icon={MdFileDownload}
-                onClick={e => handleDownload(url)}
+                onClick={() =>
+                  file
+                    ? openPrivateFile(file).catch(() =>
+                        toast.error('Não foi possível abrir o arquivo'),
+                      )
+                    : url && handleDownload(url)
+                }
                 className="text-light-surface-tint"
               />
             )}

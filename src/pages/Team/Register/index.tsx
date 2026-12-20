@@ -188,7 +188,11 @@ export function TeamRegisterPage() {
             onChange={e =>
               setFiles({ ...files, teamDocument: e.target.files?.[0] })
             }
-            url={teamData?.teamDocument || ''}
+            file={
+              teamData?.teamDocument && id
+                ? { kind: 'team', id: id, field: 'teamDocument' }
+                : null
+            }
           />
         </div>
         <div className="col-span-1 md:col-span-6 mb-2 md:flex md:justify-between">
@@ -198,7 +202,11 @@ export function TeamRegisterPage() {
             onChange={e =>
               setFiles({ ...files, presidentDocument: e.target.files?.[0] })
             }
-            url={teamData?.presidentDocument || ''}
+            file={
+              teamData?.presidentDocument && id
+                ? { kind: 'team', id: id, field: 'presidentDocument' }
+                : null
+            }
           />
           <FileInput
             name="election-file"
@@ -206,7 +214,11 @@ export function TeamRegisterPage() {
             onChange={e =>
               setFiles({ ...files, electionMinutes: e.target.files?.[0] })
             }
-            url={teamData?.electionMinutes || ''}
+            file={
+              teamData?.electionMinutes && id
+                ? { kind: 'team', id: id, field: 'electionMinutes' }
+                : null
+            }
           />
         </div>
         {error && (

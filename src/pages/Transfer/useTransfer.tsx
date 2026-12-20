@@ -7,7 +7,7 @@ import { sigh } from '../../dataAccess/sigh';
 import { Roles } from '../../enums/Roles';
 import { Status } from '../../enums/Status';
 import type { ITransfer } from '../../types/Transfer';
-import { UploadFile } from '../../utils/uploadFile';
+import { UploadPrivateFile } from '../../utils/uploadFile';
 
 interface IProps {
   fetchAll?: boolean;
@@ -127,7 +127,7 @@ export const useTransfer = ({
 
         if (!file || typeof file === 'string') return file || '';
 
-        return UploadFile(
+        return UploadPrivateFile(
           `athletes/${data.userId}/transfers/${id}/${name}`,
           file,
         );

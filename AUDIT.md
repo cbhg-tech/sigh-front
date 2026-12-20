@@ -40,7 +40,10 @@ Successful logins previously attempted to copy plaintext passwords to Firestore.
 
 ### 3. Private uploads
 
-- [ ] Replace blanket signed-in access in [Storage rules](storage.rules) with owner and authorized organization checks. Validate file types and sizes. Test that another club cannot read or replace an athlete's identification, medical documents or receipts.
+- [x] Clients cannot read or delete private files. Deployed on 2026-12-20 UTC. The `sighData` `file` action checks the caller against the owning record and returns the file. It accepts old links and new paths, and rejects a path outside the record's folder. New uploads save the storage path. Uploads are limited to PDF, JPEG, PNG or WebP under 5 MB (images only for logos and avatars). Club, federation, committee and official files have separate paths per record. Emulator tests: 17 passed. After release, anonymous listing and uploads returned 403.
+- [ ] **Interim rules are live.** Athletes can write only under their own user ID, but organization folders require only a login. The full rules ([storage.full.rules](storage.full.rules)) need the project owner to grant the Storage service agent `service-484419594492@gcp-sa-firebasestorage.iam.gserviceaccount.com` the role **Firebase Rules Firestore Service Agent**. On 2026-12-20 the role was missing, and the CLI account cannot change IAM. After the grant, copy `storage.full.rules` to `storage.rules`, deploy, and test one upload while logged in.
+- [ ] Revoke the download tokens of existing private files, so that old links stop working. Keep the tokens of logos and avatars. Run a dry run with counts only first.
+- [ ] Test while logged in: upload and open an athlete document, a transfer receipt and a club document.
 
 ### 4. Athlete report privacy
 
@@ -88,6 +91,7 @@ Successful logins previously attempted to copy plaintext passwords to Firestore.
 
 ### 13. Staff identification files collide
 
+- [x] Committee members and officials now upload to `technicalComittee/{club}/{id}` and `technicalOfficers/{id}`. The officer form no longer overwrites the document number with the file. Deployed on 2026-12-20 UTC. Files uploaded before this date still share one path.
 - [ ] Give [committee members](src/dataAccess/controllers/technicalComittee.controller.ts) and [officials](src/pages/TechnicalOfficers/useCreateTechnicalOfficer.ts) separate upload paths per record. Keep the document number separate from the file and store only the file reference. Test two people from the same organization.
 
 ### 14. Athlete document validation

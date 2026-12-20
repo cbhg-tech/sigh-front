@@ -25,7 +25,7 @@ export function TechnicalOfficerRegisterPage({ isDisplayMode }: IProps) {
 
   async function submit(data: IForm) {
     try {
-      mutateAsync({ ...data, document });
+      mutateAsync({ ...data, documentFile: document });
     } catch (err) {
       // @ts-expect-error
       formRef.current?.setErrors(err);
@@ -108,7 +108,11 @@ export function TechnicalOfficerRegisterPage({ isDisplayMode }: IProps) {
             hint="Obrigatório para todos"
             onChange={e => setDocument(e.target.files?.[0] || undefined)}
             disabled={isDisplayMode}
-            url={data?.documentFile || ''}
+            file={
+              data?.documentFile && data.id
+                ? { kind: 'officer', id: data.id, field: 'documentFile' }
+                : null
+            }
           />
         </div>
         {!isDisplayMode && (

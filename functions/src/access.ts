@@ -3,6 +3,7 @@ import {
   getFirestore,
   type Transaction,
 } from 'firebase-admin/firestore';
+import { getStorage } from 'firebase-admin/storage';
 import { HttpsError } from 'firebase-functions/v2/https';
 
 export function requireAccess(ok: unknown): asserts ok {
@@ -61,4 +62,28 @@ export function select(data: DocumentData, keys: string[]) {
       result[key] = value;
   }
   return result;
+}
+
+// Stored file values are either an old Firebase download link or a plain
+// storage path. Both resolve to a path inside the default bucket.
+export function storagePath(value: unknown) {
+  const raw = text(value, 2048);
+  let path = raw;
+  if (raw.startsWith('https://')) {
+    const url = new URL(raw);
+    const prefix = `/v0/b/${getStorage().bucket().name}/o/`;
+    const pathname = decodeURIComponent(url.pathname);
+    requireAccess(
+      url.origin === 'https://firebasestorage.googleapis.com' &&
+        pathname.startsWith(prefix),
+    );
+    path = pathname.slice(prefix.length);
+  }
+  const parts = path.split('/');
+  requireAccess(parts.every(part => part && part !== '.' && part !== '..'));
+  return path;
+}
+
+export function inside(path: string, folder: string) {
+  return path === folder || path.startsWith(`${folder}/`);
 }

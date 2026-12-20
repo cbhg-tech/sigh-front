@@ -6,7 +6,7 @@ import type { IAthlete } from '../../types/Athlete';
 import type { ITeam } from '../../types/Team';
 import type { IUser } from '../../types/User';
 import type { IUserApproval } from '../../types/UserApproval';
-import { UploadFile } from '../../utils/uploadFile';
+import { UploadPrivateFile } from '../../utils/uploadFile';
 import { sigh } from '../sigh';
 
 export interface ICreateAthlete
@@ -81,25 +81,28 @@ export class AthleteController {
         data.documentFiles;
 
       if (commitmentTerm) {
-        commitmentTermUrl = await UploadFile(
+        commitmentTermUrl = await UploadPrivateFile(
           `athletes/${userId}/documents/commitmentTerm`,
           commitmentTerm,
         );
       }
 
       if (medicalCertificate) {
-        medicalCertificateUrl = await UploadFile(
+        medicalCertificateUrl = await UploadPrivateFile(
           `athletes/${userId}/documents/medicalCertificate`,
           medicalCertificate,
         );
       }
 
       if (noc) {
-        nocUrl = await UploadFile(`athletes/${userId}/documents/noc`, noc);
+        nocUrl = await UploadPrivateFile(
+          `athletes/${userId}/documents/noc`,
+          noc,
+        );
       }
 
       if (personalDocument) {
-        personalDocumentUrl = await UploadFile(
+        personalDocumentUrl = await UploadPrivateFile(
           `athletes/${userId}/documents/personalDocument`,
           personalDocument,
         );
