@@ -10,7 +10,6 @@ import { MultineTextfieldBare } from '../../../components/Inputs/MultilineTextfi
 import { useGlobal } from '../../../contexts/global.context';
 import { useUpdateTransferDetails } from '../../../dataAccess/hooks/transfer/useUpdateTransferDetail';
 import { Status } from '../../../enums/Status';
-import { TransferRole } from '../../../enums/TransferRole';
 import { useTransfer } from '../useTransfer';
 
 interface IProps {
@@ -37,95 +36,11 @@ export function TransferApprovalWorkflow({ isDisplayOnly }: IProps) {
 
       if (!obs) throw new Error('Observação é obrigatória');
 
-      let role = TransferRole.CLUBEDESTINO;
-
       if (!canApproveWorkflow(oneTransfer, isDisplayOnly))
         throw new Error('Você não pode aprovar essa transferência');
 
-      const newTransferData = { ...oneTransfer };
-
-      const isAprovedByTeams =
-        oneTransfer.currentTeamStatus === Status.ACTIVE &&
-        oneTransfer.destinationTeamStatus === Status.ACTIVE;
-      const isNotAprovedByFederations =
-        oneTransfer.currentFederationStatus !== Status.ACTIVE &&
-        oneTransfer.destinationFederationStatus !== Status.ACTIVE;
-
-      if (
-        oneTransfer.destinationFederationId ===
-          oneTransfer.currentFederationId &&
-        isAprovedByTeams &&
-        isNotAprovedByFederations
-      ) {
-        newTransferData.destinationFederationStatus = isApproved
-          ? Status.ACTIVE
-          : Status.REJECTED;
-        newTransferData.currentFederationStatus = isApproved
-          ? Status.ACTIVE
-          : Status.REJECTED;
-
-        role = TransferRole.FEDERACAOORIGEM;
-      } else {
-        switch (user?.relatedId) {
-          case newTransferData?.currentTeamId:
-            newTransferData.currentTeamStatus = isApproved
-              ? Status.ACTIVE
-              : Status.REJECTED;
-            role = TransferRole.CLUBEORIGEM;
-            break;
-          case newTransferData?.destinationTeamId:
-            newTransferData.destinationTeamStatus = isApproved
-              ? Status.ACTIVE
-              : Status.REJECTED;
-            role = TransferRole.CLUBEDESTINO;
-            break;
-          case newTransferData?.currentFederationId:
-            newTransferData.currentFederationStatus = isApproved
-              ? Status.ACTIVE
-              : Status.REJECTED;
-            role = TransferRole.FEDERACAOORIGEM;
-            break;
-          case newTransferData?.destinationFederationId:
-            newTransferData.destinationTeamStatus = isApproved
-              ? Status.ACTIVE
-              : Status.REJECTED;
-            role = TransferRole.FEDERACAODESTINO;
-            break;
-          case 'CBHG - Administração':
-          default:
-            newTransferData.cbhgStatus = isApproved
-              ? Status.ACTIVE
-              : Status.REJECTED;
-            role = TransferRole.CONFEDERACAO;
-            break;
-        }
-      }
-
-      const log = {
-        obs,
-        status: isApproved ? Status.ACTIVE : Status.REJECTED,
-        role,
-        createdAt: new Date(),
-      };
-
-      newTransferData.log.push(log);
-
-      if (
-        newTransferData.currentTeamStatus === Status.ACTIVE &&
-        newTransferData.destinationTeamStatus === Status.ACTIVE &&
-        newTransferData.currentFederationStatus === Status.ACTIVE &&
-        newTransferData.destinationFederationStatus === Status.ACTIVE &&
-        user?.relatedId === 'CBHG - Administração' &&
-        isApproved
-      ) {
-        newTransferData.status = Status.ACTIVE;
-      }
-
-      if (!isApproved) {
-        newTransferData.status = Status.REJECTED;
-      }
-
-      await mutateAsync(newTransferData);
+      // The backend records the caller's own step and the final move.
+      await mutateAsync({ id: oneTransfer.id!, approved: isApproved, obs });
 
       setObs('');
 

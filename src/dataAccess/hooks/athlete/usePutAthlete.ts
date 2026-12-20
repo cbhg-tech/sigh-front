@@ -6,6 +6,7 @@ import {
   AthleteController,
   type IUpdateAthlete,
 } from '../../controllers/athlete.controller';
+import { sigh } from '../../sigh';
 
 const athleteController = new AthleteController();
 
@@ -21,7 +22,7 @@ export function usePutAthlete() {
     const res = await athleteController.put(data);
 
     if (user?.status === Status.REJECTED) {
-      await athleteController.reopenApprovalStatus(user.id);
+      await sigh('reopenApproval');
     }
 
     queryClient.invalidateQueries(['getAthletes']);

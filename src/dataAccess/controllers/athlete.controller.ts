@@ -1,27 +1,13 @@
 import { createUserWithEmailAndPassword } from 'firebase/auth';
-import {
-  arrayUnion,
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  increment,
-  limit,
-  query,
-  setDoc,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
+import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { auth, db } from '../../app/FirebaseConfig';
-import { Roles } from '../../enums/Roles';
-import { Status } from '../../enums/Status';
 import type { IAthletesDocuments } from '../../pages/Athletes/Register/register.context';
-import { validateIfDocumentExist } from '../../services/validateIfDocumentExists';
 import type { IAthlete } from '../../types/Athlete';
 import type { ITeam } from '../../types/Team';
 import type { IUser } from '../../types/User';
 import type { IUserApproval } from '../../types/UserApproval';
 import { UploadFile } from '../../utils/uploadFile';
+import { sigh } from '../sigh';
 
 export interface ICreateAthlete
   extends Omit<
@@ -48,18 +34,7 @@ export interface IUpdateAthlete extends Omit<IAthlete, 'registerNumber'> {
 
 export class AthleteController {
   public async create(data: ICreateAthlete) {
-    const {
-      email,
-      name,
-      password,
-      relatedName,
-      relatedId,
-      relatedType,
-      birthDate,
-      document,
-    } = data;
-
-    await validateIfDocumentExist(document);
+    const { email, name, password, relatedId, birthDate, document } = data;
 
     const { user } = await createUserWithEmailAndPassword(
       auth,
@@ -67,105 +42,28 @@ export class AthleteController {
       password,
     );
 
-    const registerNumber =
-      new Date().getFullYear().toString() +
-      Math.floor(Math.random() * 1000000).toString();
-
-    await setDoc(doc(db, 'users', user.uid), {
-      email,
-      name,
-      role: Roles.USER,
-      status: Status.PENDING,
-      relatedName,
-      relatedId,
-      relatedType,
-      athleteProfile: {
-        registerNumber,
-        birthDate,
-      },
-      transfering: false,
-      document,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    });
-
-    await setDoc(doc(db, 'userApproval', user.uid), {
-      status: Status.PENDING,
-      registerDate: new Date(),
-      teamId: relatedId,
-      name,
-      log: [],
-      teamApproved: false,
-      federationApproved: false,
-      cbhgApproved: false,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    });
-  }
-
-  private async getRelatedData(list: IUser[]) {
-    const relatedReads = list.map(async athlete =>
-      getDoc(doc(db, 'teams', athlete.relatedId!)),
-    );
-    const relatedResults = await Promise.all(relatedReads);
-
-    return list.map(athlete => {
-      const related = relatedResults.find(rr => rr.id === athlete.relatedId);
-
-      return {
-        ...athlete,
-        related: related?.data() as ITeam,
-      };
-    });
+    try {
+      await sigh('register', { name, document, relatedId, birthDate });
+    } catch (error) {
+      await user.delete().catch(() => undefined);
+      throw error;
+    }
   }
 
   public async list() {
-    const q = query(collection(db, 'users'), where('role', '==', Roles.USER));
-
-    const users = await getDocs(q);
-
-    const athletes = [] as Array<IUser>;
-
-    users.forEach(doc => {
-      // @ts-expect-error
-      athletes.push({
-        id: doc.id,
-        ...doc.data(),
-      });
-    });
-
-    return this.getRelatedData(athletes);
+    return sigh<IUser[]>('athletes');
   }
 
+  // Full records only for athletes the caller manages.
   public async listAll() {
-    const q = query(collection(db, 'users'), where('role', '==', Roles.USER));
-
-    const users = await getDocs(q);
-
-    const athletes = [] as Array<IUser>;
-
-    users.forEach(doc => {
-      // @ts-expect-error
-      athletes.push({
-        id: doc.id,
-        ...doc.data(),
-      });
-    });
-
-    return this.getRelatedData(athletes);
+    return sigh<IUser[]>('report');
   }
 
   public async getOne(id: string) {
-    const res = await getDoc(doc(db, 'users', id));
-
-    const user = {
-      id: res.id,
-      ...res.data(),
-    } as IUser;
-
-    const fullAthlete = await this.getRelatedData([user]);
-
-    return fullAthlete[0];
+    return sigh<IUser & { related: ITeam; privateDetails: boolean }>(
+      'athlete',
+      { id },
+    );
   }
 
   public async put(data: Partial<IUpdateAthlete>) {
@@ -221,11 +119,12 @@ export class AthleteController {
       data.address.country = 'BR';
     }
 
+    const { name, ...profile } = data;
+    const current = (await getDoc(doc(db, 'users', userId))).data();
+
     await updateDoc(doc(db, 'users', userId), {
-      name: data.name,
-      athleteProfile: {
-        ...data,
-      },
+      name: name ?? current?.name ?? '',
+      athleteProfile: { ...current?.athleteProfile, ...profile },
       updatedAt: new Date(),
     });
 
@@ -237,96 +136,28 @@ export class AthleteController {
     }
   }
 
-  public async getApprovalList(team?: string) {
-    let q = query(
-      collection(db, 'userApproval'),
-      where('status', '!=', Status.ACTIVE),
-    );
-
-    if (team) {
-      q = query(
-        collection(db, 'userApproval'),
-        where('status', '!=', Status.ACTIVE),
-        where('teamId', '==', team),
-      );
-    }
-
-    const usersTransfers = await getDocs(q);
-
-    const userApproval = [] as Array<IUserApproval>;
-
-    usersTransfers.forEach(doc => {
-      // @ts-expect-error
-      userApproval.push({
-        id: doc.id,
-        ...doc.data(),
-      });
-    });
-
-    const relatedReads = userApproval.map(async ua =>
-      getDoc(doc(db, 'teams', ua.teamId)),
-    );
-    const relatedResults = await Promise.all(relatedReads);
-
-    return userApproval.map(ua => {
-      const related = relatedResults.find(rr => rr.id === ua.teamId);
-
-      return {
-        ...ua,
-        team: related?.data() as ITeam,
-      };
-    });
+  public async getApprovalList() {
+    return sigh<Array<IUserApproval & { team: ITeam }>>('approvals');
   }
 
   public async getApprovalDetails(userId: string) {
-    const userDetailsQuery = await getDoc(doc(db, 'users', userId));
+    const user = await this.getOne(userId);
     const approvalDetailQuery = await getDoc(doc(db, 'userApproval', userId));
 
-    const userDetails = {
-      id: userDetailsQuery.id,
-      ...userDetailsQuery.data(),
-    } as IUser;
-    const approvalDetails = {
+    const approval = {
       id: approvalDetailQuery.id,
       ...approvalDetailQuery.data(),
     } as IUserApproval;
 
-    return {
-      user: userDetails,
-      approval: approvalDetails,
-    };
+    return { user, approval };
   }
 
-  public async updateApprovalStatus(data: IUserApproval) {
-    const { id, status, teamId } = data;
-
-    await updateDoc(doc(db, 'userApproval', id), {
-      ...data,
-      updatedAt: new Date(),
-    });
-
-    if (status !== Status.PENDING) {
-      await updateDoc(doc(db, 'users', id), {
-        status,
-        updatedAt: new Date(),
-      });
-    }
-
-    if (status === Status.ACTIVE) {
-      await updateDoc(doc(db, 'teams', teamId), {
-        usersList: arrayUnion(id),
-      });
-
-      await updateDoc(doc(db, 'public', 'totalizer'), {
-        athletes: increment(1),
-      });
-    }
-  }
-
-  public async reopenApprovalStatus(id: string) {
-    await updateDoc(doc(db, 'userApproval', id), {
-      status: Status.PENDING,
-      updatedAt: new Date(),
-    });
+  // The backend applies the caller's own approval step.
+  public async updateApprovalStatus(data: {
+    id: string;
+    approved: boolean;
+    note?: string;
+  }) {
+    await sigh('reviewAthlete', data);
   }
 }

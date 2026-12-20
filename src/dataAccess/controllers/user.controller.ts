@@ -3,7 +3,6 @@ import {
   doc,
   getDoc,
   getDocs,
-  limit,
   query,
   updateDoc,
   where,
@@ -11,8 +10,8 @@ import {
 import { auth, db } from '../../app/FirebaseConfig';
 import { Roles } from '../../enums/Roles';
 import { Status } from '../../enums/Status';
-import { validateIfDocumentExist } from '../../services/validateIfDocumentExists';
 import type { IUser } from '../../types/User';
+import { sigh } from '../sigh';
 
 export interface ICreateUser
   extends Omit<IUser, 'id' | 'status' | 'createdAt' | 'updatedAt'> {
@@ -21,6 +20,18 @@ export interface ICreateUser
 }
 
 export class UserController {
+  // Athletes see the public summary of their club; admins read their own organization.
+  private async related(user: IUser) {
+    if (user.role === Roles.USER)
+      return sigh('team', { id: user.relatedId }).catch(() => undefined);
+
+    const collectionName =
+      user.relatedType === 'team' ? 'teams' : 'federations';
+    const related = await getDoc(doc(db, collectionName, user.relatedId!));
+
+    return related.data();
+  }
+
   public async list() {
     const q = query(
       collection(db, 'users'),
@@ -58,14 +69,9 @@ export class UserController {
         id: docSnap.id,
       } as IUser;
 
-      const collectionName =
-        userDB.relatedType === 'team' ? 'teams' : 'federations';
-
-      const related = await getDoc(doc(db, collectionName, userDB.relatedId!));
-
       return {
         ...userDB,
-        related: related.data(),
+        related: await this.related(userDB),
       } as IUser;
     }
 
@@ -82,14 +88,9 @@ export class UserController {
         id: docSnap.id,
       } as IUser;
 
-      const collectionName =
-        userDB.relatedType === 'team' ? 'teams' : 'federations';
-
-      const related = await getDoc(doc(db, collectionName, userDB.relatedId!));
-
       return {
         ...userDB,
-        related: related.data(),
+        related: await this.related(userDB),
       } as IUser;
     }
 
@@ -97,19 +98,22 @@ export class UserController {
   }
 
   public async create(data: ICreateUser) {
-    const { role, document } = data;
+    const token = await auth.currentUser?.getIdToken();
 
-    if (role === Roles.USER && document) {
-      await validateIfDocumentExist(document);
-    }
+    if (!token) throw new Error('Usuário não autenticado');
 
     const response = await fetch('https://createuser-dxfl3wgjgq-uc.a.run.app', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify({
-        ...data,
-        status: Status.ACTIVE,
-        document: document || '',
+        name: data.name,
+        email: data.email,
+        password: data.password,
+        role: data.role,
+        relatedId: data.relatedId,
       }),
     });
 
@@ -119,10 +123,10 @@ export class UserController {
   }
 
   public async put(data: Partial<IUser>) {
-    delete data.related;
+    const { id, related: _related, ...changes } = data;
 
-    await updateDoc(doc(db, 'users', data.id!), {
-      ...data,
+    await updateDoc(doc(db, 'users', id!), {
+      ...changes,
       updatedAt: new Date(),
     });
   }

@@ -4,8 +4,8 @@ import { AthleteController } from '../../controllers/athlete.controller';
 
 const athleteController = new AthleteController();
 
-async function getApprovalList(team?: string): Promise<IUserApproval[]> {
-  return athleteController.getApprovalList(team);
+async function getApprovalList(_team?: string): Promise<IUserApproval[]> {
+  return athleteController.getApprovalList();
 }
 
 export function useGetAppovalList(team?: string) {

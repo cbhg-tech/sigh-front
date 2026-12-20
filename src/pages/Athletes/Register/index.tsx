@@ -36,10 +36,9 @@ export function AthletesRegisterContent() {
     const photoUrl = await UploadFile(`/usersAvatar/${file.name}`, file);
 
     try {
-      await mutateAsync({
-        ...user,
-        photoUrl,
-      });
+      if (!user?.id) return;
+
+      await mutateAsync({ id: user.id, photoUrl });
     } catch (err) {
       toast.error('Erro ao atualizar foto de perfil');
     }

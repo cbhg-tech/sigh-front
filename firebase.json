@@ -1,4 +1,5 @@
 {
+  "firestore": { "rules": "firestore.rules" },
   "hosting": {
     "site": "sigh-f656a",
     "public": "dist",
@@ -44,6 +45,7 @@
       "codebase": "default",
       "ignore": [
         "node_modules",
+        "sigh-keys.json",
         ".git",
         "firebase-debug.log",
         "firebase-debug.*.log"

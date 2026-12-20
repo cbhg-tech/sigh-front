@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { ITransfer } from '../../../types/Transfer';
 import { TransferController } from '../../controllers/transfer.controller';
 
 const transferController = new TransferController();
@@ -7,8 +6,12 @@ const transferController = new TransferController();
 export function useUpdateTransferDetails() {
   const queryClient = useQueryClient();
 
-  async function update(data: ITransfer): Promise<void> {
-    await transferController.update(data);
+  async function update(data: {
+    id: string;
+    approved: boolean;
+    obs: string;
+  }): Promise<void> {
+    await transferController.review(data);
 
     await queryClient.invalidateQueries(['getOneTransfer']);
   }

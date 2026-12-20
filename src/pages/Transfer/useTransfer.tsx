@@ -1,23 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  addDoc,
-  collection,
-  deleteField,
-  doc,
-  getDoc,
-  getDocs,
-  increment,
-  query,
-  updateDoc,
-  where,
-} from 'firebase/firestore';
+import { collection, doc } from 'firebase/firestore';
 import { useState } from 'react';
-import { toast } from 'react-toastify';
 import { db } from '../../app/FirebaseConfig';
 import { useGlobal } from '../../contexts/global.context';
+import { sigh } from '../../dataAccess/sigh';
 import { Roles } from '../../enums/Roles';
 import { Status } from '../../enums/Status';
-import { joinTransfer } from '../../services/joinTransfers';
 import type { ITransfer } from '../../types/Transfer';
 import { UploadFile } from '../../utils/uploadFile';
 
@@ -104,19 +92,7 @@ export const useTransfer = ({
 
   const { data, status: queryStatus } = useQuery(
     ['getTransfers'],
-    async () => {
-      const res = await getDocs(collection(db, 'transfers'));
-
-      const arr: ITransfer[] = [];
-
-      res.forEach(doc => {
-        arr.push({ ...doc.data(), id: doc.id } as ITransfer);
-      });
-
-      const transfersRead = arr.map(t => joinTransfer(t));
-
-      return Promise.all(transfersRead);
-    },
+    () => sigh<ITransfer[]>('transfers'),
     {
       enabled: fetchAll,
     },
@@ -124,13 +100,7 @@ export const useTransfer = ({
 
   const { data: oneTransfer, status: queryOneStatus } = useQuery(
     ['getOneTransfer', transferId],
-    async () => {
-      const res = await getDoc(doc(db, 'transfers', transferId!));
-
-      const transfer = { ...res.data(), id: res.id } as ITransfer;
-
-      return joinTransfer(transfer);
-    },
+    () => sigh<ITransfer>('transfer', { id: transferId }),
     {
       enabled: !!transferId,
     },
@@ -140,27 +110,7 @@ export const useTransfer = ({
 
   const { data: userTransfer, status: queryUserTransferStatus } = useQuery(
     ['getUserActiveTransfer'],
-    async () => {
-      const q = query(
-        collection(db, 'transfers'),
-        where('userId', '==', user?.id),
-        where('status', '!=', Status.ACTIVE),
-      );
-
-      const res = await getDocs(q);
-
-      const arr: ITransfer[] = [];
-
-      res.forEach(doc => {
-        arr.push({ ...doc.data(), id: doc.id } as ITransfer);
-      });
-
-      const transfersRead = arr.map(t => joinTransfer(t));
-
-      const transfers = await Promise.all(transfersRead);
-
-      return transfers.length > 0 ? transfers[0] : null;
-    },
+    () => sigh<ITransfer | null>('myTransfer'),
     {
       enabled: !!shouldFetchUserTransfer,
     },
@@ -168,67 +118,36 @@ export const useTransfer = ({
 
   const { mutateAsync: onSubmit, status: submitQueryStatus } = useMutation(
     async (data: ISubmitTransfer) => {
-      try {
-        const filesUrl = {
-          federationPaymentVoucher: '',
-          cbhgPaymentVoucher: '',
-        };
+      // The ID exists before the upload, so each request keeps its own receipts.
+      const id = data.id || doc(collection(db, 'transfers')).id;
+      const upload = async (
+        name: 'federationPaymentVoucher' | 'cbhgPaymentVoucher',
+      ) => {
+        const file = data.documentsFile[name];
 
-        if (data.documentsFile.federationPaymentVoucher) {
-          filesUrl.federationPaymentVoucher =
-            typeof data.documentsFile.federationPaymentVoucher !== 'string'
-              ? await UploadFile(
-                  `/athletes/${data.userId}/transfers/${data.id}/federationPaymentVoucher`,
-                  data.documentsFile.federationPaymentVoucher,
-                )
-              : data.documentsFile.federationPaymentVoucher;
-        }
+        if (!file || typeof file === 'string') return file || '';
 
-        if (data.documentsFile.cbhgPaymentVoucher) {
-          filesUrl.cbhgPaymentVoucher =
-            typeof data.documentsFile.cbhgPaymentVoucher !== 'string'
-              ? await UploadFile(
-                  `/athletes/${data.userId}/transfers/${data.id}/cbhgPaymentVoucher`,
-                  data.documentsFile.cbhgPaymentVoucher,
-                )
-              : data.documentsFile.cbhgPaymentVoucher;
-        }
+        return UploadFile(
+          `athletes/${data.userId}/transfers/${id}/${name}`,
+          file,
+        );
+      };
 
-        if (!data.id) {
-          delete data.id;
-          // @ts-expect-error
-          delete data.documentsFile;
+      // The request page shows the error and keeps the form open.
+      await sigh('requestTransfer', {
+        id,
+        destinationTeamId: data.destinationTeamId,
+        transferData: data.transferData,
+        obs: data.obs || '',
+        documents: {
+          cbhgPaymentVoucher: await upload('cbhgPaymentVoucher'),
+          federationPaymentVoucher: await upload('federationPaymentVoucher'),
+        },
+      });
 
-          await addDoc(collection(db, 'transfers'), {
-            ...data,
-            documents: filesUrl,
-            status: Status.PENDING,
-            log: [],
-            updatedAt: new Date(),
-            createdAt: new Date(),
-          });
-
-          await updateDoc(doc(db, 'public', 'totalizer'), {
-            transfers: increment(1),
-          });
-
-          await updateDoc(doc(db, 'users', data.userId), {
-            transfering: true,
-          });
-        } else {
-          await updateDoc(doc(db, 'transfers', data.id), {
-            obs: data.obs,
-            documents: filesUrl,
-            updatedAt: new Date(),
-          });
-        }
-
-        await queryClient.invalidateQueries(['getTransfers']);
-        await queryClient.invalidateQueries(['getUserActiveTransfer']);
-        await queryClient.invalidateQueries(['getCurrentUser']);
-      } catch (error) {
-        toast.error('Erro ao enviar transferência');
-      }
+      await queryClient.invalidateQueries(['getTransfers']);
+      await queryClient.invalidateQueries(['getUserActiveTransfer']);
+      await queryClient.invalidateQueries(['getCurrentUser']);
     },
   );
 

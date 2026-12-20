@@ -40,8 +40,7 @@ export const useAthlete = () => {
       }
 
       await updateDoc(doc(db, 'users', user.id), {
-        ...user,
-        name: data.name,
+        name: data.name ?? user.name,
         athleteProfile: {
           ...user.athleteProfile,
           ...data,
@@ -105,7 +104,6 @@ export const useAthlete = () => {
       }
 
       await updateDoc(doc(db, 'users', user.id), {
-        ...user,
         athleteProfile: {
           ...user.athleteProfile,
           documents: {
@@ -135,7 +133,6 @@ export const useAthlete = () => {
       if (!user?.id) return;
 
       await updateDoc(doc(db, 'users', user.id), {
-        ...user,
         athleteProfile: {
           ...user.athleteProfile,
           hospitalData: {
@@ -156,7 +153,6 @@ export const useAthlete = () => {
       if (!user?.id) return;
 
       await updateDoc(doc(db, 'users', user.id), {
-        ...user,
         athleteProfile: {
           ...user.athleteProfile,
           ...data,

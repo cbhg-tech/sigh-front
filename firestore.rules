@@ -1,9 +1,102 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if
-          request.time < timestamp.date(2022, 9, 20);
+    function signedIn() {
+      return request.auth != null;
     }
+    function self(id) {
+      return signedIn() && request.auth.uid == id;
+    }
+    function me() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function active() {
+      return signedIn() && me().status == 'Ativo';
+    }
+    function admin() {
+      return active() && me().role == 'ADMIN';
+    }
+    function club(id) {
+      return active() && me().role == 'ADMINCLUBE' && me().relatedId == id;
+    }
+    function federation(id) {
+      return active() && me().role == 'ADMINFEDERACAO' && me().relatedId == id;
+    }
+    function manages(team) {
+      return club(team) || (active() && me().role == 'ADMINFEDERACAO'
+        && get(/databases/$(database)/documents/teams/$(team)).data.federationId == me().relatedId);
+    }
+    function athlete(id) {
+      return self(id) && me().role == 'USER' && me().status in ['Ativo', 'Pendente', 'Rejeitado'];
+    }
+    function changedOnly(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+    function profileEdit() {
+      let before = resource.data.get('athleteProfile', {});
+      let after = request.resource.data.get('athleteProfile', {});
+      return changedOnly(['name', 'photoUrl', 'athleteProfile', 'updatedAt'])
+        && after.diff(before).affectedKeys().hasOnly([
+          'name', 'nickname', 'phone', 'birthDate', 'country', 'gender', 'address',
+          'hospitalData', 'emergencyContact', 'documents', 'termsAccepted',
+          'imageUseAccepted', 'dataUseAccepted'
+        ]);
+    }
+    // No client may create profiles or submit decisions directly.
+    match /users/{uid} {
+      allow get: if self(uid) || admin() ||
+        (resource.data.role == 'USER' && manages(resource.data.relatedId));
+      allow list: if admin();
+      allow update: if (athlete(uid) && profileEdit()) ||
+        (admin() && !self(uid) && resource.data.role != 'USER'
+          && request.resource.data.role in ['ADMIN', 'ADMINCLUBE', 'ADMINFEDERACAO']
+          && changedOnly(['id','name','email','role','relatedId','relatedType','relatedName',
+            'team','federation','status','transfering','updatedAt']));
+    }
+    match /userApproval/{uid} {
+      allow get: if self(uid) || admin() || manages(resource.data.teamId);
+      allow update: if athlete(uid) && changedOnly(['gender','updatedAt']);
+    }
+    match /public/{key} {
+      allow get: if key == 'teams' ||
+        (signedIn() && key in ['configs','totalizer','federations']);
+      allow write: if admin() && key in ['teams','totalizer','federations','configs'];
+    }
+    match /teams/{id} {
+      allow read, write: if admin();
+      allow get: if manages(id);
+      allow update: if club(id) && changedOnly(['name','email','initials','coachName',
+        'presidentName','beginningOfTerm','endOfTerm','url','description','logo',
+        'electionMinutes','presidentDocument','teamDocument','updatedAt']);
+    }
+    match /federations/{id} {
+      allow read, write: if admin();
+      allow get: if federation(id);
+      allow update: if federation(id) && changedOnly(['name','email','initials','uf',
+        'presidentName','beginningOfTerm','endOfTerm','logo','electionMinutes',
+        'presidentDocument','federationDocument','updatedAt']);
+    }
+    match /technicalComittee/{id} {
+      allow get: if admin() || manages(resource.data.relatedId);
+      allow create: if admin() || club(request.resource.data.relatedId);
+      allow update: if admin() || (club(resource.data.relatedId)
+        && request.resource.data.relatedId == resource.data.relatedId);
+      allow delete: if admin() || club(resource.data.relatedId);
+    }
+    match /technicalOfficers/{id} {
+      allow read, write: if admin();
+    }
+    match /partnerProject/{id} {
+      function owner(data) {
+        return (data.relatedType == 'Team' && club(data.relatedId))
+          || (data.relatedType == 'Federation' && federation(data.relatedId));
+      }
+      allow read: if active();
+      allow create: if admin() || owner(request.resource.data);
+      allow update: if admin() || (owner(resource.data) && owner(request.resource.data));
+      allow delete: if admin() || owner(resource.data);
+    }
+    // Transfers, secret, secrets, internal records, unknown paths and subcollections
+    // have no client grants. Only the authenticated backend performs privileged work.
   }
 }

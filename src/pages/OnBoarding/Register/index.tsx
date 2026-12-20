@@ -42,7 +42,7 @@ export function RegisterPage() {
           .required('Documento obrigatório')
           .test('validate-cpf', 'CPF inválido', val => validateCPF(val)),
         password: Yup.string().required('Senha obrigatória'),
-        birthDate: Yup.string(),
+        birthDate: Yup.string().required('Data de nascimento obrigatória'),
         team: Yup.string().required('Clube obrigatório'),
       });
 

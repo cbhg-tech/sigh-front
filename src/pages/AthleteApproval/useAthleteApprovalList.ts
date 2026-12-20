@@ -1,15 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  query,
-  where,
-} from 'firebase/firestore';
 import { useState } from 'react';
-import { db } from '../../app/FirebaseConfig';
 import { useGlobal } from '../../contexts/global.context';
+import { sigh } from '../../dataAccess/sigh';
 import { Status } from '../../enums/Status';
 import type { ITeam } from '../../types/Team';
 import type { IUserApproval } from '../../types/UserApproval';
@@ -19,43 +11,10 @@ export const useAthleteApprovalList = () => {
   const [filter, setFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState<Status>(Status.PENDING);
 
-  const getApprovalList = async (team?: string) => {
+  const getApprovalList = async () => {
     if (!user) return;
 
-    let q = query(collection(db, 'userApproval'));
-
-    if (user?.relatedType === 'team') {
-      q = query(
-        collection(db, 'userApproval'),
-        where('teamId', '==', user?.relatedId),
-      );
-    }
-
-    const usersTransfers = await getDocs(q);
-
-    const userApproval = [] as Array<IUserApproval>;
-
-    usersTransfers.forEach(doc => {
-      // @ts-expect-error
-      userApproval.push({
-        id: doc.id,
-        ...doc.data(),
-      });
-    });
-
-    const relatedReads = userApproval.map(async ua =>
-      getDoc(doc(db, 'teams', ua.teamId)),
-    );
-    const relatedResults = await Promise.all(relatedReads);
-
-    return userApproval.map(ua => {
-      const related = relatedResults.find(rr => rr.id === ua.teamId);
-
-      return {
-        ...ua,
-        team: related?.data() as ITeam,
-      };
-    });
+    return sigh<Array<IUserApproval & { team?: ITeam }>>('approvals');
   };
 
   const { data, status } = useQuery(

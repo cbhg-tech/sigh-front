@@ -6,17 +6,20 @@ import {
   deleteDoc,
   doc,
   getDoc,
-  getDocs,
   increment,
-  query,
   updateDoc,
 } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
-import type { IFederation } from '../../types/Federation';
 import type { IPublicData } from '../../types/PublicData';
 import type { ITeam } from '../../types/Team';
-import type { IUser } from '../../types/User';
 import { UploadFile } from '../../utils/uploadFile';
+import { sigh } from '../sigh';
+
+export function defined<T extends object>(data: T) {
+  return Object.fromEntries(
+    Object.entries(data).filter(([, value]) => value !== undefined),
+  );
+}
 
 export interface ICreateTeam
   extends Omit<
@@ -59,55 +62,11 @@ export interface IPutTeam
 
 export class TeamController {
   public async list() {
-    const q = query(collection(db, 'teams'));
-    const querySnapshot = await getDocs(q);
-
-    const result = [] as Array<ITeam>;
-
-    querySnapshot.forEach(d => {
-      // @ts-expect-error
-      result.push({
-        id: d.id,
-        ...d.data(),
-      });
-    });
-
-    const federationsReads = result.map(r =>
-      getDoc(doc(db, 'federations', r.federationId)),
-    );
-    const federationsReuslts = await Promise.all(federationsReads);
-
-    return result.map((r, i) => {
-      const fed = federationsReuslts.find(f => f.id === r.federationId);
-
-      return {
-        ...r,
-        federation: fed?.data(),
-      };
-    }) as Array<ITeam>;
+    return sigh<ITeam[]>('teams');
   }
 
   public async getOne(id: string) {
-    const res = await getDoc(doc(db, 'teams', id));
-
-    const data = { ...res.data() } as ITeam;
-
-    let userList: Array<IUser> = [];
-
-    if (data.usersList.length > 0) {
-      const users = data.usersList.map(async u => getDoc(doc(db, 'users', u)));
-      const results = await Promise.all(users);
-
-      userList = results.map(r => ({ id: r.id, ...r.data() }) as IUser);
-    }
-
-    const federation = await getDoc(doc(db, 'federations', data.federationId));
-
-    return {
-      ...data,
-      federation: federation.data() as IFederation,
-      users: userList,
-    } as ITeam;
+    return sigh<ITeam>('team', { id });
   }
 
   public async create(data: ICreateTeam) {
@@ -218,44 +177,43 @@ export class TeamController {
           )
         : teamDocumentFile;
 
-    await updateDoc(doc(db, 'teams', id), {
-      ...data,
+    const before = (await getDoc(doc(db, 'teams', id))).data() as ITeam;
+    const changes = defined({
+      name: data.name,
+      email: data.email,
+      initials: data.initials,
+      coachName: data.coachName,
+      presidentName: data.presidentName,
+      beginningOfTerm: data.beginningOfTerm,
+      endOfTerm: data.endOfTerm,
+      url: data.url,
+      description: data.description,
       logo,
       electionMinutes,
       presidentDocument,
       teamDocument,
       updatedAt: new Date(),
     });
+    const moved =
+      data.federationId && data.federationId !== before.federationId;
 
-    const res = await getDoc(doc(db, 'public', 'teams'));
+    // Only CBHG admins may move a club to another federation.
+    await updateDoc(
+      doc(db, 'teams', id),
+      moved ? { ...changes, federationId: data.federationId } : changes,
+    );
 
-    const obj = { ...res.data() } as IPublicData;
-    const team = obj.list.find(f => f.id === id);
-
-    if (data.federationId !== team?.federationId) {
-      await updateDoc(doc(db, 'federations', team!.federationId!), {
+    if (moved) {
+      await updateDoc(doc(db, 'federations', before.federationId), {
         teams: arrayRemove(id),
       });
 
-      await updateDoc(doc(db, 'federations', data!.federationId!), {
+      await updateDoc(doc(db, 'federations', data.federationId), {
         teams: arrayUnion(id),
       });
     }
 
-    await updateDoc(doc(db, 'public', 'teams'), {
-      list: arrayRemove({
-        ...team,
-      }),
-    });
-
-    await updateDoc(doc(db, 'public', 'teams'), {
-      list: arrayUnion({
-        id,
-        name: data.name,
-        federationId: data.federationId,
-        logoUrl: logo,
-      }),
-    });
+    await sigh('syncOrganization', { type: 'teams', id });
   }
 
   public async delete(id: string) {

@@ -4,17 +4,13 @@ import {
   deleteDoc,
   doc,
   getDoc,
-  getDocs,
-  limit,
-  query,
   updateDoc,
-  where,
 } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
-import { Roles } from '../../enums/Roles';
 import type { ITeam } from '../../types/Team';
 import type { ITechnicialCommittee } from '../../types/TechnicialCommittee';
 import { UploadFile } from '../../utils/uploadFile';
+import { sigh } from '../sigh';
 
 export interface ICreateTechnicalComittee
   extends Omit<
@@ -56,31 +52,7 @@ export class TechnicalComitteeController {
   }
 
   public async list() {
-    const q = query(collection(db, 'technicalComittee'));
-
-    const res = await getDocs(q);
-
-    const data = [] as Array<ITechnicialCommittee>;
-
-    res.forEach(doc => {
-      data.push({
-        id: doc.id,
-        ...doc.data(),
-      } as ITechnicialCommittee);
-    });
-
-    const joinReads = data.map(d => getDoc(doc(db, 'teams', d.relatedId!)));
-
-    return Promise.all(joinReads).then(joinResults => {
-      return data.map(d => {
-        const related = joinResults.find(rr => rr.id === d.relatedId);
-
-        return {
-          ...d,
-          related: related?.data() as ITeam,
-        };
-      });
-    });
+    return sigh<Array<ITechnicialCommittee & { related: ITeam }>>('committee');
   }
 
   public async getOne(id: string) {

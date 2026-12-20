@@ -6,9 +6,6 @@ import {
   deleteDoc,
   doc,
   getDoc,
-  getDocs,
-  limit,
-  query,
   updateDoc,
 } from 'firebase/firestore';
 import { db } from '../../app/FirebaseConfig';
@@ -16,7 +13,8 @@ import type { IFederation } from '../../types/Federation';
 import type { IPublicData } from '../../types/PublicData';
 import type { ITeam } from '../../types/Team';
 import { UploadFile } from '../../utils/uploadFile';
-import { IPutTeam } from './team.controller';
+import { sigh } from '../sigh';
+import { defined } from './team.controller';
 
 export interface ICreateFed
   extends Omit<
@@ -53,49 +51,11 @@ export interface IUpdateFed
 
 export class FederationController {
   public async list() {
-    const q = query(collection(db, 'federations'), limit(20));
-    const querySnapshot = await getDocs(q);
-
-    const result = [] as Array<IFederation>;
-
-    querySnapshot.forEach(d => {
-      // @ts-expect-error
-      result.push({
-        id: d.id,
-        ...d.data(),
-      });
-    });
-
-    return result;
+    return sigh<IFederation[]>('federations');
   }
 
   public async getOne(id: string) {
-    const res = await getDoc(doc(db, 'federations', id));
-
-    const data = {
-      id: res.id,
-      ...res.data(),
-    } as IFederation;
-
-    let formattedTeams: Array<ITeam> = [];
-
-    if (data.teams && data.teams.length > 0) {
-      const teamsReads = data.teams.map(async t => getDoc(doc(db, 'teams', t)));
-      const teamsData = await Promise.all(teamsReads);
-
-      formattedTeams = teamsData.map(
-        t =>
-          ({
-            ...t.data(),
-            id: t.id,
-          }) as ITeam,
-      );
-    }
-
-    return {
-      ...data,
-      teamsList: formattedTeams,
-    };
+    return sigh<IFederation & { teamsList: ITeam[] }>('federation', { id });
   }
 
   public async create(data: ICreateFed) {
@@ -192,34 +152,25 @@ export class FederationController {
           )
         : federationDocumentFile;
 
-    await updateDoc(doc(db, 'federations', id), {
-      ...data,
-      logo,
-      electionMinutes,
-      presidentDocument,
-      federationDocument,
-      updatedAt: new Date(),
-    });
-
-    const res = await getDoc(doc(db, 'public', 'federations'));
-
-    const obj = { ...res.data() } as IPublicData;
-
-    const team = obj.list.find(f => f.id === id);
-
-    await updateDoc(doc(db, 'public', 'federations'), {
-      list: arrayRemove({
-        ...team,
-      }),
-    });
-
-    await updateDoc(doc(db, 'public', 'federations'), {
-      list: arrayUnion({
-        id,
+    await updateDoc(
+      doc(db, 'federations', id),
+      defined({
         name: data.name,
-        logoUrl: logo,
+        email: data.email,
+        initials: data.initials,
+        uf: data.uf,
+        presidentName: data.presidentName,
+        beginningOfTerm: data.beginningOfTerm,
+        endOfTerm: data.endOfTerm,
+        logo,
+        electionMinutes,
+        presidentDocument,
+        federationDocument,
+        updatedAt: new Date(),
       }),
-    });
+    );
+
+    await sigh('syncOrganization', { type: 'federations', id });
   }
 
   public async delete(id: string) {

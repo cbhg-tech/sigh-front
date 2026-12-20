@@ -16,7 +16,6 @@ import type {
   IPartnerProjectCofederationRelated,
 } from '../../types/ProjectPartner';
 import type { ITeam } from '../../types/Team';
-import { UploadFile } from '../../utils/uploadFile';
 
 export type ICreatePartnerProject = Omit<
   IPartnerProject,
@@ -40,8 +39,6 @@ export class PartnerProjectController {
   private async joinProjects(project: IPartnerProject) {
     const { relatedType } = project;
 
-    console.log(relatedType);
-
     if (relatedType === 'Cofederation') {
       return {
         ...project,
@@ -52,20 +49,24 @@ export class PartnerProjectController {
     }
 
     if (relatedType === 'Federation') {
-      const res = await getDoc(doc(db, 'federations', project.relatedId!));
+      const res = await getDoc(doc(db, 'public', 'federations'));
+      const list = (res.data()?.list ?? []) as Array<{ id: string }>;
 
       return {
         ...project,
-        related: res.data() as IFederation,
+        related: list.find(
+          item => item.id === project.relatedId,
+        ) as IFederation,
       };
     }
 
     if (relatedType === 'Team') {
-      const res = await getDoc(doc(db, 'teams', project.relatedId!));
+      const res = await getDoc(doc(db, 'public', 'teams'));
+      const list = (res.data()?.list ?? []) as Array<{ id: string }>;
 
       return {
         ...project,
-        related: res.data() as ITeam,
+        related: list.find(item => item.id === project.relatedId) as ITeam,
       };
     }
   }

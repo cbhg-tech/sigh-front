@@ -33,57 +33,9 @@ export function ApprovalDetailsPage() {
       if (!isApproved && !note)
         throw new Error('Por favor adicione uma observação');
 
-      let isAllowedToApprove = false;
+      if (!id) throw new Error('Approval data not found');
 
-      switch (user?.role) {
-        case Roles.ADMINFEDERACAO:
-        case Roles.ADMINCLUBE:
-        case Roles.ADMIN:
-          isAllowedToApprove = true;
-          break;
-        default:
-          break;
-      }
-
-      if (!isAllowedToApprove)
-        throw new Error('Você não tem permissão para aprovar');
-
-      switch (user?.role) {
-        case Roles.ADMINCLUBE:
-          approvalData.teamApproved = isApproved;
-          break;
-        case Roles.ADMINFEDERACAO:
-          approvalData.federationApproved = isApproved;
-          break;
-        case Roles.ADMIN:
-          approvalData.cbhgApproved = isApproved;
-          break;
-        default:
-          throw new Error('Você não tem permissão para aprovar');
-      }
-
-      if (isApproved) {
-        if (
-          approvalData.teamApproved &&
-          approvalData.federationApproved &&
-          approvalData.cbhgApproved
-        )
-          approvalData.status = Status.ACTIVE;
-      } else {
-        approvalData.status = Status.REJECTED;
-        approvalData.teamApproved = false;
-        approvalData.teamApproved = false;
-        approvalData.cbhgApproved = false;
-      }
-
-      approvalData.log.push({
-        note,
-        status: isApproved ? Status.ACTIVE : Status.REJECTED,
-        author: user?.role,
-        createdAt: new Date(),
-      });
-
-      await mutateAsync({ ...approvalData });
+      await mutateAsync({ id, approved: isApproved, note });
 
       toast.success(
         isApproved

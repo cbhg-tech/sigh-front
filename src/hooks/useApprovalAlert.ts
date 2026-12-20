@@ -21,7 +21,12 @@ export const useApprovalAlert = (data?: IUser) => {
   const getApprovalData = useCallback(async () => {
     if (!data?.id) return null;
 
-    const approval = await getDoc(doc(db, 'userApproval', data.id));
+    // Only the athlete and the admins who manage them may read the approval.
+    const approval = await getDoc(doc(db, 'userApproval', data.id)).catch(
+      () => null,
+    );
+
+    if (!approval) return null;
 
     if (approval.exists()) {
       const d = approval.data() as IUserApproval;
