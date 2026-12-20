@@ -1,9 +1,8 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import { useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
+import { Form, type FormHandles } from '../../../components/Form';
 import { Button } from '../../../components/Inputs/Button';
 import { MultineTextfield } from '../../../components/Inputs/MultineTextfield';
 import { Select } from '../../../components/Inputs/Select';
@@ -140,7 +139,7 @@ export function PartnerProjectRegisterPage() {
       </p>
       <Form
         ref={formRef}
-        onSubmit={data => handleSubmit(data)}
+        onSubmit={handleSubmit}
         className="flex flex-col gap-2"
         initialData={partnerProjectData}
       >

@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "sigh-f656a",
     "public": "dist",
     "ignore": [
       "firebase.json",

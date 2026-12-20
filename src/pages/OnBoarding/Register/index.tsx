@@ -1,10 +1,9 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import dayjs from 'dayjs';
 import { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
+import { Form, type FormHandles } from '../../../components/Form';
 import { Button } from '../../../components/Inputs/Button';
 import { Select } from '../../../components/Inputs/Select';
 import { Textfield } from '../../../components/Inputs/Textfield';
@@ -81,7 +80,7 @@ export function RegisterPage() {
         <p className="text-center mb-4 font-medium text-light-on-surface">
           Cadastro de atletas do hóquei brasileiro
         </p>
-        <Form onSubmit={data => handleSubmit(data)} ref={formRef}>
+        <Form onSubmit={handleSubmit} ref={formRef}>
           <Textfield type="text" name="name" label="Nome completo" />
           <Textfield type="email" name="email" label="Email" />
           <Textfield type="text" name="document" label="CPF" mask={maskCPF} />

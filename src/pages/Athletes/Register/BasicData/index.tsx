@@ -1,11 +1,9 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import dayjs from 'dayjs';
 import { useRef } from 'react';
 import { MdOutlineAccountCircle, MdOutlineRoom } from 'react-icons/md';
 import { toast } from 'react-toastify';
-
 import * as Yup from 'yup';
+import { Form, type FormHandles } from '../../../../components/Form';
 import { Button } from '../../../../components/Inputs/Button';
 import { Select } from '../../../../components/Inputs/Select';
 import { Textfield } from '../../../../components/Inputs/Textfield';
@@ -85,7 +83,7 @@ export function BasicData() {
     <div>
       <Form
         ref={formRef}
-        onSubmit={data => handleSubmit(data)}
+        onSubmit={handleSubmit}
         className="grid grid-cols-6 lg:grid-cols-12 gap-2"
         initialData={user?.athleteProfile}
       >

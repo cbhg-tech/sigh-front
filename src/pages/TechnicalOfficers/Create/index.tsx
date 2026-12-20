@@ -1,7 +1,6 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Form, type FormHandles } from '../../../components/Form';
 import { Button } from '../../../components/Inputs/Button';
 import { FileInput } from '../../../components/Inputs/FileInput';
 import { MultineTextfield } from '../../../components/Inputs/MultineTextfield';
@@ -47,7 +46,7 @@ export function TechnicalOfficerRegisterPage({ isDisplayMode }: IProps) {
       <h2 className="text-3xl text-light-on-surface mb-4">Oficial Técnico</h2>
       <Form
         ref={formRef}
-        onSubmit={data => submit(data)}
+        onSubmit={submit}
         className="flex flex-col"
         initialData={queryStatus === 'success' ? data! : undefined}
       >

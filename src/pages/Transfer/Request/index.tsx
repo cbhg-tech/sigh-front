@@ -1,10 +1,9 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import dayjs from 'dayjs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
+import { Form, type FormHandles } from '../../../components/Form';
 import { Button } from '../../../components/Inputs/Button';
 import { FileInput } from '../../../components/Inputs/FileInput';
 import { MultineTextfield } from '../../../components/Inputs/MultineTextfield';
@@ -177,7 +176,7 @@ export function TransferRequestPage() {
               O período de transferência termina no dia{' '}
               <strong>{transferPeriodEnds}</strong>
             </p>
-            <Form ref={formRef} onSubmit={data => handleSubmit(data)}>
+            <Form ref={formRef} onSubmit={handleSubmit}>
               <Textfield
                 type="date"
                 label="Data real da solicitação de transferência"

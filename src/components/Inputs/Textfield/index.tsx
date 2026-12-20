@@ -1,8 +1,8 @@
-import { useField } from '@unform/core';
 import type React from 'react';
-import { type InputHTMLAttributes, useEffect, useRef } from 'react';
+import type { InputHTMLAttributes } from 'react';
 import type { IconBaseProps } from 'react-icons';
 import { MdErrorOutline } from 'react-icons/md';
+import { useField } from '../../Form';
 
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   name: string;
@@ -20,23 +20,7 @@ export function Textfield({
   icon: Icon,
   ...rest
 }: IProps) {
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const { fieldName, defaultValue, error, registerField } = useField(name);
-
-  const handleInputMask = (value: string) => {
-    if (inputRef.current && mask) {
-      inputRef.current.value = mask(value);
-    }
-  };
-
-  useEffect(() => {
-    registerField({
-      name: fieldName,
-      ref: inputRef.current,
-      path: 'value',
-    });
-  }, [fieldName, registerField]);
+  const { inputRef, defaultValue, error } = useField(name);
 
   return (
     <div className="w-full mb-3">
@@ -54,7 +38,9 @@ export function Textfield({
           <input
             className="w-full h-full bg-transparent outline-none placeholder:text-transparent"
             placeholder={label}
-            onChange={o => handleInputMask(o.target.value)}
+            onChange={({ currentTarget }) => {
+              if (mask) currentTarget.value = mask(currentTarget.value);
+            }}
             defaultValue={defaultValue}
             ref={inputRef}
             id={name}

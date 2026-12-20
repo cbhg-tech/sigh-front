@@ -1,8 +1,8 @@
-import { useField } from '@unform/core';
 import type React from 'react';
-import { type TextareaHTMLAttributes, useEffect, useRef } from 'react';
+import type { TextareaHTMLAttributes } from 'react';
 import type { IconBaseProps } from 'react-icons';
 import { MdErrorOutline } from 'react-icons/md';
+import { useField } from '../../Form';
 
 interface IProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   name: string;
@@ -18,16 +18,7 @@ export function MultineTextfield({
   icon: Icon,
   ...rest
 }: IProps) {
-  const inputRef = useRef<HTMLTextAreaElement>(null);
-  const { fieldName, defaultValue, error, registerField } = useField(name);
-
-  useEffect(() => {
-    registerField({
-      name: fieldName,
-      ref: inputRef.current,
-      path: 'value',
-    });
-  }, [fieldName, registerField]);
+  const { inputRef, defaultValue, error } = useField(name);
 
   return (
     <div className="w-full mb-2">

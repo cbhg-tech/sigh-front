@@ -1,10 +1,9 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import dayjs from 'dayjs';
 import { useRef } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { Divider } from '../../../../components/Divider';
+import { Form, type FormHandles } from '../../../../components/Form';
 import { Button } from '../../../../components/Inputs/Button';
 import { FileInput } from '../../../../components/Inputs/FileInput';
 import { Textfield } from '../../../../components/Inputs/Textfield';
@@ -80,7 +79,7 @@ export function DocumentationUpload() {
     <div>
       <Form
         ref={formRef}
-        onSubmit={data => handleFileUpload(data)}
+        onSubmit={handleFileUpload}
         initialData={{
           rgNumber: user?.athleteProfile?.documents?.rgNumber,
           rgEmissionDate: user?.athleteProfile?.documents?.rgEmissionDate,

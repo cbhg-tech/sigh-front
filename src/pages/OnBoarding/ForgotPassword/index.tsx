@@ -1,8 +1,7 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import { useRef } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
+import { Form, type FormHandles } from '../../../components/Form';
 import { Button } from '../../../components/Inputs/Button';
 import { Textfield } from '../../../components/Inputs/Textfield';
 import { useForgotPassword } from '../../../dataAccess/hooks/password/useForgotPassword';
@@ -48,7 +47,7 @@ export function ForgotPasswordPage() {
         <p className="text-center mb-4 font-medium text-light-on-surface">
           Informe seu email para recuperar a senha
         </p>
-        <Form ref={formRef} onSubmit={data => handleSubmit(data)}>
+        <Form ref={formRef} onSubmit={handleSubmit}>
           <Textfield type="email" name="email" label="Email" />
           <Button type="submit" label="Recuperar" isLoading={isLoading} />
         </Form>

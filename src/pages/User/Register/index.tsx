@@ -1,9 +1,8 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
+import { Form, type FormHandles } from '../../../components/Form';
 
 import { Button } from '../../../components/Inputs/Button';
 import { Select } from '../../../components/Inputs/Select';
@@ -139,11 +138,7 @@ export function UserRegisterPage({ isDisplayOnly = false }: IProps) {
         certeza do acesso que esteja sendo criado. O usuário terá permissões
         para alterar dados da plataforma de acordo com o seu nível de acesso.
       </p>
-      <Form
-        ref={formRef}
-        onSubmit={data => handleSubmit(data)}
-        initialData={userByIdData}
-      >
+      <Form ref={formRef} onSubmit={handleSubmit} initialData={userByIdData}>
         <Textfield label="Nome" name="name" disabled={isDisplayOnly} />
         <div className="flex flex-col lg:flex-row gap-2">
           <div className="flex-1">

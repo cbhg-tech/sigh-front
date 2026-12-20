@@ -1,11 +1,9 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import { useEffect, useRef, useState } from 'react';
 import { MdError } from 'react-icons/md';
 import { useNavigate, useParams } from 'react-router-dom';
-
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
+import { Form, type FormHandles } from '../../../components/Form';
 import { Button } from '../../../components/Inputs/Button';
 import { FileInput } from '../../../components/Inputs/FileInput';
 import { Select } from '../../../components/Inputs/Select';
@@ -132,7 +130,7 @@ export function FederationRegisterPage() {
       <Form
         ref={formRef}
         className="grid grid-cols-1 md:grid-cols-6 gap-2"
-        onSubmit={data => handleSubmit(data)}
+        onSubmit={handleSubmit}
         initialData={federationData}
       >
         <div className="col-span-1 md:col-span-4">

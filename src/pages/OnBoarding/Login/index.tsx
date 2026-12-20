@@ -1,9 +1,8 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
+import { Form, type FormHandles } from '../../../components/Form';
 import { Button } from '../../../components/Inputs/Button';
 import { Textfield } from '../../../components/Inputs/Textfield';
 import { useGlobal } from '../../../contexts/global.context';
@@ -66,7 +65,7 @@ export function LoginPage() {
         <p className="text-center mb-4 font-medium text-light-on-surface">
           Faça o login no SIGH ou registre-se
         </p>
-        <Form ref={formRef} onSubmit={data => handleSubmit(data)}>
+        <Form ref={formRef} onSubmit={handleSubmit}>
           <Textfield type="email" name="email" label="Email" />
           <Textfield type="password" name="password" label="Senha" />
           <Button type="submit" label="Entrar" isLoading={isLoading} />

@@ -1,8 +1,7 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import { useRef } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
+import { Form, type FormHandles } from '../../../../components/Form';
 import { Button } from '../../../../components/Inputs/Button';
 import { Textfield } from '../../../../components/Inputs/Textfield';
 import { useGlobal } from '../../../../contexts/global.context';
@@ -68,7 +67,7 @@ export function HospitalData() {
     <div>
       <Form
         ref={formRef}
-        onSubmit={data => handleSubmit(data)}
+        onSubmit={handleSubmit}
         initialData={user?.athleteProfile}
         className="grid grid-cols-1 lg:grid-cols-3 gap-2"
       >

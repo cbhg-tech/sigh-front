@@ -1,9 +1,8 @@
-import type { FormHandles } from '@unform/core';
-import { Form } from '@unform/web';
 import { useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
+import { Form, type FormHandles } from '../../../components/Form';
 import { Button } from '../../../components/Inputs/Button';
 import { FileInput } from '../../../components/Inputs/FileInput';
 import { MultineTextfield } from '../../../components/Inputs/MultineTextfield';
@@ -125,7 +124,7 @@ export function TechnicalCommitteeRegisterPage({ isDisplayMode }: IProps) {
       <h2 className="text-3xl text-light-on-surface mb-4">Comissão Técnica</h2>
       <Form
         ref={formRef}
-        onSubmit={data => handleSubmit(data)}
+        onSubmit={handleSubmit}
         className="flex flex-col"
         initialData={isSuccess ? technicalComitteeData : undefined}
       >
